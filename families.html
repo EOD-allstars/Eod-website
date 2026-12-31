@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex">
+<title>EOD Families</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/800.css">
+<style>
+:root { --pink:#FF6FB5; --soft:#F6B6D6; --deep:#C2287A; --muted:#9f98a6; --line:rgba(255,255,255,.1); --card:rgba(255,255,255,.055); }
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { margin:0; min-height:100%; }
+body { background:#050406; color:#fff; font-family:Montserrat, system-ui, sans-serif; font-weight:600; }
+body::before { content:""; position:fixed; inset:0; z-index:-1; background:radial-gradient(120% 60% at 50% -10%, rgba(255,111,181,.25), transparent 60%), #050406; }
+button { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; text-align:left; }
+a { color:inherit; text-decoration:none; }
+.app { max-width:480px; margin:0 auto; min-height:100vh; padding:calc(16px + env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom)); }
+.v { display:none; } .v.on { display:block; animation:fade .25s ease; }
+@keyframes fade { from { opacity:0; transform:translateY(5px); } }
+.kick { font:800 10.5px Montserrat; letter-spacing:.28em; text-transform:uppercase; color:var(--soft); margin:0; }
+h1 { font:400 40px/1 Anton, Impact, sans-serif; letter-spacing:.03em; text-transform:uppercase; margin:6px 0 4px; }
+h2 { font:400 30px/1 Anton, Impact, sans-serif; letter-spacing:.04em; text-transform:uppercase; margin:0; }
+.sub { font:600 13px/1.5 Montserrat; color:#bdb6c2; margin:4px 0 16px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:13px 14px; }
+.back { display:inline-flex; gap:6px; font:800 14px Montserrat; color:var(--soft); margin:6px 0 12px; }
+.pb { display:block; width:100%; text-align:center; padding:15px; border-radius:999px; background:linear-gradient(180deg,#FF8CC3,#E0338A); font:800 15px Montserrat; color:#fff; }
+.gb { display:block; width:100%; text-align:center; padding:14px; border-radius:999px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18); font:800 14px Montserrat; }
+.row2 { display:flex; gap:9px; margin-top:12px; } .row2 > * { flex:1; }
+.err { color:#ff8aa8; font:700 13px Montserrat; min-height:18px; margin:8px 2px 0; }
+.fine { font:600 11px/1.5 Montserrat; color:#8f8797; text-align:center; margin-top:10px; }
+input { width:100%; padding:15px 16px; border-radius:14px; border:1px solid rgba(255,255,255,.18); background:rgba(0,0,0,.4); color:#fff; font:600 15px Montserrat; margin-top:8px; outline:none; }
+input:focus { border-color:var(--pink); }
+.lbl { font:800 10.5px Montserrat; letter-spacing:.2em; color:#ccc; margin:14px 2px 0; text-transform:uppercase; }
+.link { color:var(--soft); font:700 13px Montserrat; text-decoration:underline; }
+.test { position:fixed; right:10px; top:calc(10px + env(safe-area-inset-top)); z-index:80; font:800 9.5px Montserrat; letter-spacing:.14em; background:var(--pink); color:#000; padding:5px 9px; border-radius:999px; }
+
+/* login */
+#login { text-align:center; padding-top:7vh; }
+#login img { width:130px; margin:0 auto; display:block; filter:drop-shadow(0 8px 24px rgba(255,111,181,.35)); }
+#login form { text-align:left; margin-top:22px; }
+.tabs { display:flex; background:rgba(255,255,255,.06); border-radius:999px; padding:4px; margin-top:22px; }
+.tabs button { flex:1; text-align:center; padding:10px; border-radius:999px; font:800 13px Montserrat; color:#ccc; }
+.tabs button.on { background:#fff; color:#2A2730; }
+.hint { margin-top:24px; padding:12px; border-radius:14px; border:1px dashed rgba(255,111,181,.5); font:600 12px/1.6 Montserrat; color:#d9cfd6; text-align:left; }
+.hint b { color:#fff; }
+
+/* home */
+.top { display:flex; align-items:center; gap:12px; margin:24px 0 18px; }
+.top img { width:54px; }
+.top .who { flex:1; }
+.top .who b { display:block; font:800 19px Montserrat; }
+.top .who small { font:600 12px Montserrat; color:var(--muted); }
+.out { font:700 12px Montserrat; color:var(--soft); }
+.ath { display:flex; align-items:center; gap:13px; width:100%; margin-bottom:10px; padding:14px; border-radius:20px; border:1px solid rgba(255,111,181,.35);
+  background:linear-gradient(135deg, rgba(255,111,181,.22), rgba(255,111,181,.04)); }
+.ath .av { width:50px; height:50px; flex:none; border-radius:50%; display:grid; place-items:center; font:400 22px Anton, Impact; background:linear-gradient(180deg,#FF8CC3,#C2287A); }
+.ath .t { flex:1; min-width:0; } .ath b { display:block; font:400 24px/1 Anton, Impact; letter-spacing:.04em; text-transform:uppercase; }
+.ath small { display:block; font:600 11.5px/1.45 Montserrat; color:#e0d4db; margin-top:4px; }
+.ar { color:var(--soft); font:900 20px Montserrat; }
+.fam { display:flex; align-items:center; gap:12px; width:100%; padding:14px; border-radius:18px; background:#fff; color:#2A2730; margin:4px 0 22px; }
+.fam b { display:block; font:400 21px/1 Anton, Impact; letter-spacing:.04em; text-transform:uppercase; } .fam small { font:600 11.5px Montserrat; color:#7a3358; }
+.fam svg { width:30px; height:30px; color:#C2287A; flex:none; }
+.sec { font:800 10.5px Montserrat; letter-spacing:.24em; color:var(--soft); text-transform:uppercase; margin:6px 2px 10px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.tile { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:13px; min-height:96px; display:flex; flex-direction:column; gap:7px; }
+.tile svg { width:24px; height:24px; color:var(--soft); }
+.tile b { font:400 18px/1.05 Anton, Impact; letter-spacing:.05em; text-transform:uppercase; }
+.tile small { font:600 11px/1.35 Montserrat; color:var(--muted); margin-top:-3px; }
+
+/* athlete */
+.ahead { text-align:center; margin:4px 0 14px; }
+.ahead .av { width:66px; height:66px; margin:0 auto 8px; border-radius:50%; display:grid; place-items:center; font:400 30px Anton, Impact; background:linear-gradient(180deg,#FF8CC3,#C2287A); }
+.chips { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:8px; }
+.chips span { padding:5px 10px; border-radius:999px; font:700 11px Montserrat; background:rgba(255,255,255,.08); border:1px solid var(--line); }
+.seg { display:flex; gap:4px; background:rgba(255,255,255,.06); border-radius:14px; padding:4px; margin-bottom:12px; overflow-x:auto; }
+.seg button { flex:1; text-align:center; padding:9px 8px; border-radius:11px; font:800 12px Montserrat; color:#ccc; white-space:nowrap; }
+.seg button.on { background:var(--pink); color:#fff; }
+.pane { display:none; } .pane.on { display:block; animation:fade .2s; }
+.day { display:flex; gap:10px; padding:10px 0; border-top:1px solid var(--line); } .day:first-child { border-top:0; padding-top:2px; }
+.dk { width:38px; flex:none; font:800 11px Montserrat; letter-spacing:.16em; color:var(--soft); padding-top:3px; }
+.dl { flex:1; display:flex; flex-direction:column; gap:7px; min-width:0; }
+.cl { display:flex; align-items:center; gap:9px; font:700 13px Montserrat; }
+.cl i { width:3px; height:30px; border-radius:2px; background:var(--pink); flex:none; } .cl i.d { background:#C9C4CE; } .cl i.t { background:#F7A8D3; }
+.cl .tm { width:96px; white-space:nowrap; flex:none; font:800 12px Montserrat; font-variant-numeric:tabular-nums; }
+.cl .nm { flex:1; min-width:0; } .cl .nm small { display:block; font:600 10.5px Montserrat; color:#8f8797; margin-top:2px; }
+.cl .who { font:800 10px Montserrat; padding:3px 7px; border-radius:999px; background:rgba(255,111,181,.18); color:var(--soft); white-space:nowrap; }
+.big { text-align:center; padding:14px 0 8px; } .big small { font:800 10px Montserrat; letter-spacing:.2em; color:var(--soft); text-transform:uppercase; }
+.big b { display:block; font:400 54px/1 Anton, Impact; margin-top:6px; } .big span { font:700 12px Montserrat; color:#bdb6c2; }
+.fr { display:flex; justify-content:space-between; gap:10px; padding:9px 0; border-top:1px solid var(--line); font:700 13px Montserrat; } .fr:first-child { border-top:0; }
+.fr small { display:block; font:600 11px Montserrat; color:#8f8797; margin-top:2px; } .fr b { white-space:nowrap; }
+.tot { display:flex; justify-content:space-between; align-items:center; margin-top:10px; padding:13px 15px; border-radius:14px; background:linear-gradient(180deg,#fff,#DCD7E0); color:#2A2730; font:800 14px Montserrat; }
+.tot b { font:400 26px Anton, Impact; letter-spacing:.03em; }
+.opt { display:flex; align-items:center; gap:12px; width:100%; padding:13px; border-radius:13px; background:rgba(255,255,255,.05); border:1px solid var(--line); margin-top:7px; font:700 14px Montserrat; }
+.opt .bx { width:22px; height:22px; border-radius:7px; border:1.6px solid #6B5A66; flex:none; display:grid; place-items:center; font:900 13px Montserrat; }
+.opt.on { border-color:rgba(255,111,181,.6); background:rgba(255,111,181,.1); } .opt.on .bx { background:var(--pink); border-color:var(--pink); } .opt.on .bx::after { content:"✓"; }
+.chp { display:flex; flex-wrap:wrap; gap:7px; } .chp button { padding:9px 13px; border-radius:999px; border:1px solid rgba(255,255,255,.2); font:700 13px Montserrat; color:#ddd; }
+.chp button.on { background:var(--pink); border-color:var(--pink); color:#fff; }
+.lab { font:800 10.5px Montserrat; letter-spacing:.18em; text-transform:uppercase; color:var(--soft); margin:14px 0 7px; }
+select { width:100%; padding:13px 14px; border-radius:13px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.2); color:#fff; font:700 14px Montserrat; }
+select option { color:#000; }
+.note { margin-top:12px; padding:12px; border-radius:13px; background:rgba(255,255,255,.04); border-left:3px solid var(--pink); font:600 12px/1.5 Montserrat; color:#d4cdd8; } .note b { color:#fff; }
+.firm { margin-top:14px; padding:13px; border-radius:14px; background:#fff; color:#2A2730; font:600 12px/1.55 Montserrat; }
+.firm b { display:block; font:400 17px Anton, Impact; letter-spacing:.05em; text-transform:uppercase; color:#C2287A; margin-bottom:4px; }
+.firm label { display:flex; gap:10px; margin-top:9px; font:700 12px Montserrat; } .firm input { width:20px; height:20px; margin:0; accent-color:#E0338A; flex:none; }
+.done { text-align:center; padding:24px 6px; } .done .ring { width:70px; height:70px; margin:0 auto 12px; border-radius:50%; display:grid; place-items:center; background:linear-gradient(180deg,#FF8CC3,#E0338A); font:900 32px Montserrat; }
+.done p { font:600 13px/1.5 Montserrat; color:#bdb6c2; }
+
+/* info pages */
+.item { display:flex; align-items:center; gap:12px; width:100%; padding:14px; border-radius:15px; background:var(--card); border:1px solid var(--line); margin-bottom:8px; font:700 14px Montserrat; }
+.item svg { width:22px; height:22px; color:var(--soft); flex:none; } .item span { flex:1; } .item small { display:block; font:600 11px Montserrat; color:var(--muted); margin-top:2px; }
+.ih { font:400 22px Anton, Impact; letter-spacing:.05em; text-transform:uppercase; margin:18px 2px 9px; color:#fff; }
+.banner { padding:14px; border-radius:16px; background:linear-gradient(135deg,#2a0b1c,#120a10); border:1px solid rgba(255,111,181,.35); font:700 13px/1.5 Montserrat; margin-bottom:12px; }
+.banner b { display:block; font:400 20px Anton, Impact; letter-spacing:.05em; text-transform:uppercase; color:var(--pink); margin-bottom:2px; }
+
+/* bottom nav */
+.nav { position:fixed; left:0; right:0; bottom:0; z-index:40; display:none; background:rgba(8,7,10,.94); backdrop-filter:blur(14px); border-top:1px solid var(--line); padding:8px 8px calc(8px + env(safe-area-inset-bottom)); }
+.nav.on { display:block; }
+.nav .in { max-width:480px; margin:0 auto; display:flex; }
+.nav button { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; font:800 10px Montserrat; color:#8f8797; padding:4px 0; }
+.nav button svg { width:23px; height:23px; } .nav button.on { color:var(--pink); }
+.dim { position:fixed; inset:0; z-index:60; background:rgba(5,4,6,.75); backdrop-filter:blur(6px); display:none; align-items:flex-end; justify-content:center; }
+.dim.on { display:flex; }
+.sheet { width:100%; max-width:480px; max-height:90vh; overflow:auto; background:#17141A; border-radius:24px 24px 0 0; border-top:1px solid rgba(255,255,255,.14); padding:12px 18px calc(22px + env(safe-area-inset-bottom)); }
+.grab { width:42px; height:5px; border-radius:3px; background:rgba(255,255,255,.25); margin:0 auto 12px; }
+.sheet img { width:100%; border-radius:14px; margin:10px 0 4px; }
+.toast { position:fixed; left:50%; bottom:calc(92px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:90; background:#fff; color:#2A2730; padding:11px 18px; border-radius:999px; font:800 13px Montserrat; display:none; white-space:nowrap; }
+.toast.on { display:block; animation:fade .2s; }
+</style>
+</head>
+<body>
+<div class="test">TEST PORTAL</div>
+<div class="app">
+
+<!-- ================= LOGIN ================= -->
+<section class="v on" id="login">
+  <img src="eod-logo.png" alt="EOD Allstars">
+  <p class="kick" style="margin-top:16px">EOD families</p>
+  <h1>Welcome back</h1>
+  <div class="tabs"><button class="on" data-t="in">Log in</button><button data-t="new">Create account</button></div>
+  <form id="fIn">
+    <div class="lbl">Email</div><input type="email" id="inE" placeholder="The email you enrolled with" autocomplete="email">
+    <div class="lbl">Password</div><input type="password" id="inP" placeholder="Password" autocomplete="current-password">
+    <div class="err" id="inErr"></div>
+    <button class="pb" style="margin-top:6px">Log in</button>
+    <p style="text-align:center;margin:14px 0 0"><a href="#" class="link" id="forgot">Forgot password?</a> · <a href="#" class="link" id="magic">Email me a sign-in link</a></p>
+  </form>
+  <form id="fNew" hidden>
+    <p class="sub" style="text-align:left;margin:16px 2px 0">Use the email you put on your 2027 enrolment form.</p>
+    <div class="lbl">Email</div><input type="email" id="nE" placeholder="Enrolment email" autocomplete="email">
+    <div class="lbl">Choose a password</div><input type="password" id="nP" placeholder="At least 8 characters" autocomplete="new-password">
+    <div class="err" id="nErr"></div>
+    <button class="pb" style="margin-top:6px">Create account</button>
+  </form>
+  <div class="hint"><b>Test login:</b> family@test.com · password <b>pink2027</b><br>Try a random email too, to see what happens when it isn't on an enrolment.</div>
+</section>
+
+<!-- ================= HOME ================= -->
+<section class="v" id="home">
+  <div class="top"><img src="eod-logo.png" alt=""><div class="who"><b id="hi">Hi Thompson family</b><small id="hiE"></small></div><button class="out" id="logout">Log out</button></div>
+  <div class="sec">Your athletes</div>
+  <div id="aths"></div>
+  <button class="fam" id="famBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 14h3M13 14h3M8 17h3"/></svg>
+    <span style="flex:1"><b>Family week</b><small>Everyone's training in one schedule</small></span><span class="ar" style="color:#C2287A">›</span></button>
+  <div class="sec">Season info</div>
+  <div class="grid" id="tiles"></div>
+</section>
+
+<!-- ================= ATHLETE ================= -->
+<section class="v" id="athlete">
+  <button class="back" data-go="home">‹ Home</button>
+  <div class="ahead"><div class="av" id="aAv"></div><h2 id="aName"></h2><div class="chips" id="aTeams"></div></div>
+  <div class="seg" id="aSeg"><button class="on" data-p="tt">Timetable</button><button data-p="fees">Fees</button><button data-p="extra">Extra classes</button><button data-p="priv">Privates</button></div>
+  <div class="pane on" id="p-tt"><div class="card" id="ttCard"></div><div class="row2"><button class="pb" id="ttSave">Save to Photos</button><button class="gb" id="ttPdf">Download PDF</button></div><p class="fine" id="ttOff"></p></div>
+  <div class="pane" id="p-fees"><div class="card big"><small>Weekly fee</small><b id="fW"></b><span>per week · 46 training weeks</span></div><div class="card" style="margin-top:10px" id="fL"></div><div class="tot"><span>2027 total tuition</span><b id="fT"></b></div>
+    <div class="row2"><button class="pb" id="fSave">Save to Photos</button><button class="gb" data-info="fees">Payment info</button></div><p class="fine">Optional extras, uniforms and competition fees are not included</p></div>
+  <div class="pane" id="p-extra"></div>
+  <div class="pane" id="p-priv"></div>
+</section>
+
+<!-- ================= FAMILY WEEK ================= -->
+<section class="v" id="family">
+  <button class="back" data-go="home">‹ Home</button>
+  <h1>Family week</h1><p class="sub">Every class for the <span class="lname"></span> family, by day.</p>
+  <div class="card" id="famCard"></div>
+  <div class="row2"><button class="pb" id="famSave">Save to Photos</button></div>
+</section>
+
+<!-- ================= INFO ================= -->
+<section class="v" id="info">
+  <button class="back" data-go="home">‹ Home</button>
+  <h1 id="iTitle"></h1><p class="sub" id="iSub"></p>
+  <div id="iBody"></div>
+</section>
+</div>
+
+<nav class="nav" id="nav"><div class="in">
+  <button class="on" data-n="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</button>
+  <button data-n="family"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>Week</button>
+  <button data-n="info:dates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v18M3 12h18" opacity=".0"/><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Dates</button>
+  <button data-n="info:forms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Forms</button>
+  <button data-n="info:contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Contact</button>
+</div></nav>
+
+<div class="dim" id="sheet"><div class="sheet" id="sheetBody"></div></div>
+<div class="toast" id="toast"></div>
+<canvas id="cv" hidden></canvas>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const money = n => "$" + n.toLocaleString("en-AU", { minimumFractionDigits:2, maximumFractionDigits:2 });
+  const toast = t => { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 2300); };
+  const sheet = h => { $("#sheetBody").innerHTML = `<div class="grab"></div>` + h; $("#sheet").classList.add("on"); };
+  $("#sheet").onclick = e => { if (e.target.id === "sheet" || e.target.closest("[data-close]")) $("#sheet").classList.remove("on"); };
+
+  // ---------- TEST DATA (the real portal reads this from the database for the logged-in family) ----------
+  const FAMILY = { email:"family@test.com", password:"pink2027", last:"Thompson", athletes:[
+    { first:"Mia", last:"Thompson", teams:["Pink Assassins","Pink Poison","Senior Intermediate","LA Mafia"],
+      days:[["MON",[["4:00","5:45","Pink Poison","Cheer 02","c"],["6:15","7:00","Tumbling · Level 3","Cheer 02","t"]]],
+            ["TUE",[["4:00","5:30","Pink Assassins","Cheer 02","c"],["4:45","5:45","Senior Inter Tech","Dance 02","d"],["5:45","6:45","Senior Inter Jazz","Dance 02","d"]]],
+            ["WED",[["4:00","6:00","Pink Assassins","Cheer 02","c"],["7:00","9:00","Pink Poison","Cheer 02","c"]]],
+            ["FRI",[["4:45","5:45","LA Mafia","Dance 01","d"],["5:45","6:45","Senior Inter Lyrical","Dance 01","d"]]]],
+      fees:{ lines:[["Pink Assassins","Cheer","Included"],["Pink Poison","Cheer","Included"],["Senior Intermediate + LA Mafia","Dance","Included"],["Package","2 cheer + 1 dance team","$3,973.20"]], total:3973.20 } },
+    { first:"Ella", last:"Thompson", teams:["Lil Leopards","Mini Novice","Lil Diamond Krew"],
+      days:[["WED",[["4:00","5:30","Mini Novice Jazz & Lyrical","Dance 02","d"],["5:30","6:15","Mini Novice Technique","Dance 02","d"],["6:15","7:00","Mini Hip Hop (LDK)","Dance 02","d"]]],
+            ["FRI",[["5:15","6:45","Lil Leopards","Cheer 02","c"]]],
+            ["SAT",[["9:15","10:45","Lil Leopards","Cheer 01","c"]]]],
+      fees:{ lines:[["Lil Leopards","Cheer","Included"],["Mini Novice + Lil Diamond Krew","Dance","Included"],["Tier package","Lil Leopards + Mini Novice","$3,372.60"]], total:3372.60 } } ] };
+  const ORDER = ["MON","TUE","WED","THU","FRI","SAT"], DN = { MON:"Monday",TUE:"Tuesday",WED:"Wednesday",THU:"Thursday",FRI:"Friday",SAT:"Saturday" };
+  const toMin = (t, d) => { let [h, m] = t.split(":").map(Number); if (d === "SAT" ? h < 8 : h < 12) h += 12; return h * 60 + m; };
+  const ampm = (t, d) => toMin(t, d) >= 720 ? "pm" : "am";
+  const span = (a, b, d) => `${a}–${b}${ampm(b, d)}`;
+
+  // ---------- SEASON INFO (same sections as the Jotform app; documents are placeholders until we copy them across) ----------
+  const D = (t, s) => ({ t, s, k:"doc" }), L = (t, u, s) => ({ t, u, s, k:"link" }), F = (t, u, s) => ({ t, u, s, k:"form" });
+  const INFO = {
+    dates:{ n:"Dates", s:"Calendar, terms and comps", items:[["", [D("2027 Calendar"), D("Term dates"), D("Comp dates")]]] },
+    comps:{ n:"Competitions", s:"Dates, tiers and handbook", items:[["", [D("Competition dates"), D("Competition tiers")]], ["Before you go", [D("Competition handbook"), D("Competition make up"), D("Comp day fuelling")]]] },
+    fees:{ n:"Fees & payments", s:"Schedule, guide and policies", items:[["", [D("Payment schedule"), D("Weekly fees guide"), D("Payment & fee instructions & policies")]]], banner:["Your fees", "Your athlete's own weekly fee and total are on their page. Tap their name on Home, then Fees."] },
+    uniforms:{ n:"Uniforms", s:"Cheer and dance uniform policy", items:[["", [D("Cheer uniform policy"), D("Dance uniform policy")]]] },
+    attendance:{ n:"Attendance", s:"The EOD Standards", items:[["", [D("The EOD Standards"), D("Your EOD agreement")]]] },
+    training:{ n:"Training resources", s:"Goals, food and videos", items:[["", [D("Athlete goal setting"), D("What foods should I bring to training"), F("Monthly athlete check in", "https://form.jotform.com/260191766970061")]],
+      ["Training videos", [L("Stretch & flexibility video 1", "https://www.youtube.com/watch?v=Sx8v40WY64o", "YouTube"), L("Stretch & flexibility video 2", "https://www.youtube.com/watch?v=KjednnUNNjA", "YouTube"), L("Strength video", "https://www.youtube.com/watch?v=x1KGPt-8zY0", "YouTube"), L("Conditioning video", "https://www.youtube.com/watch?v=7hPuuc2Iaw4", "YouTube"), L("Training playlist", "https://www.youtube.com/watch?v=LCT3xeO-BWA&list=PL1r0JSGFhDcBlmKCu_aZ3_TFs0JDZc7dR&index=2", "YouTube")]]] },
+    lounge:{ n:"Parent lounge", s:"Everything a cheer parent needs", items:[["", [D("A season in 5 stages"), D("Cheer & dance dictionary for parents"), D("Cheer scoring: how it works in 2027"), D("Packing food & snacks for practice day")]]] },
+    policies:{ n:"Policies", s:"How we run things", items:[["Our space", [D("Communication policy"), D("Facility & carpark policies")]], ["Money and uniforms", [D("Payment policy"), D("Cheer uniform policy"), D("Dance uniform policy")]], ["Child safety", [D("Child protection & safeguarding policy")]]] },
+    forms:{ n:"Forms", s:"Absences and injuries", items:[["", [F("Absence form", "https://form.jotform.com/263638096206058", "Let us know if your athlete will miss training"), F("Injury reporting", "https://form.jotform.com/263638051788064", "Report an injury"), F("Monthly athlete check in", "https://form.jotform.com/260191766970061")]]] },
+    contact:{ n:"Contact", s:"Get in touch", banner:["No private messages", "Please use the official channels below so the right person sees your message."],
+      items:[["Who to contact", [D("Who to contact when"), D("How to communicate"), D("What each communication platform is for")]],
+             ["Get in touch", [L("EOD Band", "https://band.us/n/a1a0AbnaL3y8E", "Team updates"), L("@eod_athletesandparents", "https://www.instagram.com/eod_athletesandparents/", "Instagram"), L("@eod_premierteams", "https://www.instagram.com/eod_premierteams/", "Instagram"), L("Fees & payments: Sarah", "mailto:sarah@eodallstars.com", "sarah@eodallstars.com"), L("General enquiries", "mailto:info@evolutionofdance.net", "info@evolutionofdance.net")]]] } };
+  const ICON = {
+    dates:'<path d="M3.5 9.5h17M8 3v4M16 3v4"/><rect x="3.5" y="5" width="17" height="15" rx="2.5"/>', comps:'<path d="M8 4h8v4a4 4 0 0 1-8 0zM6 4H4v2a3 3 0 0 0 3 3M18 4h2v2a3 3 0 0 1-3 3M12 12v4M8 20h8M9.5 16h5"/>',
+    fees:'<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18M7 14.5h4"/>', uniforms:'<path d="M8 4l4 3 4-3 4 3-2 4h-2v9H8v-9H6L4 7z"/>',
+    attendance:'<path d="M5 12l4 4 10-10"/>', training:'<path d="M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8"/>', lounge:'<path d="M4 13a8 8 0 0 1 16 0v5H4zM8 13h8"/>',
+    policies:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>', forms:'<path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/>', contact:'<path d="M4 5h16v11H9l-5 4z"/>' };
+  const svg = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+
+  // ---------- views ----------
+  let fam = null, cur = null;
+  const show = id => { $$(".v").forEach(v => v.classList.toggle("on", v.id === id)); $("#nav").classList.toggle("on", id !== "login"); scrollTo(0, 0); };
+  const navOn = k => $$("#nav button").forEach(b => b.classList.toggle("on", b.dataset.n === k));
+  document.addEventListener("click", e => {
+    const g = e.target.closest("[data-go]"); if (g) { show(g.dataset.go); navOn(g.dataset.go); return; }
+    const n = e.target.closest("[data-n]"); if (n) { const k = n.dataset.n; navOn(k); if (k.startsWith("info:")) openInfo(k.slice(5)); else { if (k === "family") renderFamily(); show(k); } return; }
+    const i = e.target.closest("[data-info]"); if (i) { openInfo(i.dataset.info); navOn("info:" + i.dataset.info); return; }
+  });
+
+  // login
+  $$(".tabs button").forEach(b => b.onclick = () => { $$(".tabs button").forEach(x => x.classList.toggle("on", x === b)); $("#fIn").hidden = b.dataset.t !== "in"; $("#fNew").hidden = b.dataset.t !== "new"; });
+  const known = e => e.trim().toLowerCase() === FAMILY.email;
+  $("#fIn").onsubmit = e => { e.preventDefault(); const em = $("#inE").value, pw = $("#inP").value;
+    if (!known(em)) { $("#inErr").textContent = "We can't find that email on a 2027 enrolment. Please contact the office."; return; }
+    if (pw !== FAMILY.password) { $("#inErr").textContent = "That password isn't right. Try again, or tap Forgot password."; return; }
+    $("#inErr").textContent = ""; enter(); };
+  $("#fNew").onsubmit = e => { e.preventDefault(); const em = $("#nE").value, pw = $("#nP").value;
+    if (!known(em)) { $("#nErr").textContent = "That email isn't on a 2027 enrolment, so we can't create an account. Use the email you enrolled with, or contact the office."; return; }
+    if (pw.length < 8) { $("#nErr").textContent = "Choose a password with at least 8 characters."; return; }
+    $("#nErr").textContent = "";
+    sheet(`<div class="done"><div class="ring">✉</div><h2>Check your email</h2><p>We've sent a link to <b>${em}</b>. Tap it to confirm it's you, then you're in.<br><br>(Test page: tap below to pretend you tapped the link.)</p><button class="pb" id="fakeConfirm">I tapped the link</button></div>`);
+    $("#fakeConfirm").onclick = () => { $("#sheet").classList.remove("on"); enter(); }; };
+  $("#forgot").onclick = e => { e.preventDefault(); const em = $("#inE").value || "your email"; toast(known(em) ? "Reset link sent to " + em : "Enter your enrolment email first"); };
+  $("#magic").onclick = e => { e.preventDefault(); const em = $("#inE").value;
+    if (!known(em)) { $("#inErr").textContent = em ? "We can't find that email on a 2027 enrolment. Please contact the office." : "Type your enrolment email first."; return; }
+    sheet(`<div class="done"><div class="ring">✉</div><h2>Sign-in link sent</h2><p>Check <b>${em}</b> and tap <b>Sign in</b> in the email.<br><br>(Test page: tap below to pretend.)</p><button class="pb" id="fakeMagic">I tapped the link</button></div>`);
+    $("#fakeMagic").onclick = () => { $("#sheet").classList.remove("on"); enter(); }; };
+  $("#logout").onclick = () => { fam = null; show("login"); };
+
+  function enter() {
+    fam = FAMILY; $("#hi").textContent = `Hi ${fam.last} family`; $("#hiE").textContent = fam.email; $$(".lname").forEach(x => x.textContent = fam.last);
+    $("#aths").innerHTML = fam.athletes.map((a, i) => `<button class="ath" data-a="${i}"><span class="av">${a.first[0]}</span><span class="t"><b>${a.first} ${a.last}</b><small>${a.teams.join(" · ")}</small></span><span class="ar">›</span></button>`).join("");
+    $$(".ath").forEach(b => b.onclick = () => openAthlete(+b.dataset.a));
+    $("#tiles").innerHTML = Object.entries(INFO).map(([k, v]) => `<button class="tile" data-info="${k}">${svg(ICON[k])}<b>${v.n}</b><small>${v.s}</small></button>`).join("");
+    show("home"); navOn("home");
+  }
+  $("#famBtn").onclick = () => { renderFamily(); show("family"); navOn("family"); };
+
+  // athlete
+  function dayHtml(days, tag) {
+    return days.map(([d, cls]) => `<div class="day"><div class="dk">${d}</div><div class="dl">` + cls.map(c =>
+      `<div class="cl"><i class="${c[4]}"></i><span class="tm">${span(c[0], c[1], d)}</span><span class="nm">${c[2]}<small>${c[3]}</small></span>${tag && c[5] ? `<span class="who">${c[5]}</span>` : ""}</div>`).join("") + `</div></div>`).join("");
+  }
+  function offDays(days) { const off = ORDER.filter(d => !days.some(x => x[0] === d)).map(d => DN[d]); return (off.length ? "No training " + off.join(", ").replace(/, ([^,]*)$/, " or $1") + " · " : "") + "times may change"; }
+  function openAthlete(i) {
+    const a = cur = fam.athletes[i];
+    $("#aAv").textContent = a.first[0]; $("#aName").textContent = `${a.first} ${a.last}`; $("#aTeams").innerHTML = a.teams.map(t => `<span>${t}</span>`).join("");
+    $("#ttCard").innerHTML = dayHtml(a.days); $("#ttOff").textContent = offDays(a.days);
+    $("#fW").textContent = money(a.fees.total / 46); $("#fT").textContent = money(a.fees.total);
+    $("#fL").innerHTML = a.fees.lines.map(([x, y, z]) => `<div class="fr"><span>${x}<small>${y}</small></span><b>${z}</b></div>`).join("");
+    buildExtra(a); buildPriv(a); seg("tt"); show("athlete");
+  }
+  const seg = p => { $$("#aSeg button").forEach(b => b.classList.toggle("on", b.dataset.p === p)); $$(".pane").forEach(x => x.classList.toggle("on", x.id === "p-" + p)); };
+  $$("#aSeg button").forEach(b => b.onclick = () => seg(b.dataset.p));
+
+  function buildExtra(a) {
+    const picked = new Set();
+    $("#p-extra").innerHTML = `<p class="sub" style="margin-top:0">Tick the extra classes ${a.first} would like to do in 2027.</p>` +
+      ["Ballet","Flyers","Extra tumbling","Extension program","Strength"].map(n => `<button class="opt" data-x="${n}"><span class="bx"></span>${n}</button>`).join("") +
+      `<div class="note"><b>This is an expression of interest, not a booking.</b> Places depend on class availability and on the class not clashing with ${a.first}'s team training. We'll be in touch to confirm.</div><div class="err" id="xErr"></div><button class="pb" id="xGo">Submit interest</button>`;
+    $$("#p-extra .opt").forEach(o => o.onclick = () => { const n = o.dataset.x; picked.has(n) ? picked.delete(n) : picked.add(n); o.classList.toggle("on"); });
+    $("#xGo").onclick = () => { if (!picked.size) { $("#xErr").textContent = "Tick at least one class."; return; }
+      $("#p-extra").innerHTML = `<div class="done"><div class="ring">✓</div><h2>Interest sent</h2><p>${[...picked].join(", ")} for ${a.first}. We'll be in touch once we've checked availability and ${a.first}'s timetable.</p></div>`; };
+  }
+  function buildPriv(a) {
+    const O = { type:["Tumbling","Strength","Flexibility","Technique","Solos"], days:["Any","Mon","Tue","Wed","Thu","Fri","Sat"], times:["2:30","3:00","3:30","Between 4–7pm","Between 7–9pm","Any time"] }, S = { type:new Set(), days:new Set(), times:new Set() }, ANY = { days:"Any", times:"Any time" };
+    $("#p-priv").innerHTML = `<p class="sub" style="margin-top:0">Weekly 30-minute privates for ${a.first}.</p>` +
+      Object.entries({ type:"Lesson type", days:"Preferred days", times:"Preferred times" }).map(([k, l]) => `<div class="lab">${l}</div><div class="chp" data-k="${k}">${O[k].map(o => `<button data-v="${o}">${o}</button>`).join("")}</div>`).join("") +
+      `<div class="lab">Coach preference</div><select id="pc">${["Any available coach","Lydia","Liv","Alissa","Emily Hull","Emily Hob","Garth"].map(c => `<option>${c}</option>`).join("")}</select>
+       <div class="firm"><b>Please note</b>Private lesson time slots are <u>not guaranteed</u>. EOD allocates all privates based on your preferences, your class schedule, coach availability and floor space. We will confirm your time once it has been allocated.
+       <label><input type="checkbox" id="pok"> I understand my preferred time may not be available</label></div><div class="err" id="pErr"></div><button class="pb" id="pGo">Submit request</button>`;
+    $$("#p-priv .chp").forEach(box => { const k = box.dataset.k; box.querySelectorAll("button").forEach(b => b.onclick = () => { const v = b.dataset.v, s = S[k];
+      if (k === "type") { s.clear(); s.add(v); } else if (v === ANY[k]) { const h = s.has(v); s.clear(); if (!h) s.add(v); } else { s.delete(ANY[k]); s.has(v) ? s.delete(v) : s.add(v); }
+      box.querySelectorAll("button").forEach(x => x.classList.toggle("on", s.has(x.dataset.v))); }); });
+    $("#pGo").onclick = () => { const m = !S.type.size ? "Choose a lesson type." : !S.days.size ? "Choose at least one day." : !S.times.size ? "Choose at least one time." : !$("#pok").checked ? "Please tick that you understand times are not guaranteed." : "";
+      $("#pErr").textContent = m; if (m) return;
+      $("#p-priv").innerHTML = `<div class="done"><div class="ring">✓</div><h2>Request sent</h2><p>${[...S.type][0]} · ${[...S.days].join(", ")} · ${[...S.times].join(", ")} · ${$("#pc").value}.<br>We'll confirm a time for ${a.first} once it's been allocated.</p></div>`; };
+  }
+
+  // family week
+  function famDays() {
+    return ORDER.map(d => { const cls = []; fam.athletes.forEach(a => (a.days.find(x => x[0] === d) || [, []])[1].forEach(c => cls.push([...c, a.first]))); cls.sort((x, y) => toMin(x[0], d) - toMin(y[0], d)); return [d, cls]; }).filter(x => x[1].length);
+  }
+  function renderFamily() { const fd = famDays(); $("#famCard").innerHTML = dayHtml(fd, true); }
+
+  // info pages
+  function openInfo(k) {
+    const v = INFO[k]; $("#iTitle").textContent = v.n; $("#iSub").textContent = v.s;
+    $("#iBody").innerHTML = (v.banner ? `<div class="banner"><b>${v.banner[0]}</b>${v.banner[1]}</div>` : "") + v.items.map(([h, list]) =>
+      (h ? `<div class="ih">${h}</div>` : "") + list.map(it => {
+        const ic = it.k === "doc" ? '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/>' : it.k === "form" ? '<path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/>' : '<path d="M10 14l10-10M14 4h6v6M20 14v6H4V4h6"/>';
+        const inner = `${svg(ic)}<span>${it.t}${it.s ? `<small>${it.s}</small>` : it.k === "doc" ? `<small>PDF</small>` : ""}</span><span class="ar">›</span>`;
+        return it.k === "doc" ? `<button class="item" data-doc="${it.t}">${inner}</button>` : `<a class="item" href="${it.u}" target="_blank" rel="noopener">${inner}</a>`;
+      }).join("")).join("");
+    $$("#iBody [data-doc]").forEach(b => b.onclick = () => sheet(`<h2>${b.dataset.doc}</h2><p class="sub" style="margin-top:10px">This opens the PDF. For the test it's a placeholder: we'll copy each document across from the Jotform app.</p><button class="gb" data-close>Close</button>`));
+    show("info");
+  }
+
+  // ---------- save schedules as an image ----------
+  function draw(title, name, sub, days, tag) {
+    const rows = days.reduce((s, d) => s + d[1].length, 0), W = 1080, H = 560 + rows * 84 + days.length * 60 + 160, c = $("#cv"), x = c.getContext("2d"); c.width = W; c.height = H;
+    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#2a0f1f"); g.addColorStop(.35, "#120c11"); g.addColorStop(1, "#08070A"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const lg = $("#login img"); try { x.drawImage(lg, W / 2 - 100, 56, 200, 200 * lg.naturalHeight / lg.naturalWidth); } catch (e) {}
+    x.textAlign = "center"; x.fillStyle = "#F6B6D6"; x.font = "800 28px Montserrat"; x.fillText(title, W / 2, 320);
+    x.fillStyle = "#fff"; x.font = "400 88px Anton, Impact"; x.fillText(name.toUpperCase(), W / 2, 418);
+    x.fillStyle = "#F6B6D6"; x.font = "700 24px Montserrat"; x.fillText(sub.toUpperCase(), W / 2, 466);
+    let y = 540; x.textAlign = "left";
+    days.forEach(([d, cls]) => { const h = cls.length * 84 + 36; x.beginPath(); x.roundRect(60, y, W - 120, h, 32); x.fillStyle = "rgba(255,255,255,.06)"; x.fill();
+      x.fillStyle = "#F6B6D6"; x.font = "800 26px Montserrat"; x.fillText(d, 96, y + 62);
+      cls.forEach((cc, i) => { const yy = y + 62 + i * 84; x.fillStyle = cc[4] === "d" ? "#C9C4CE" : cc[4] === "t" ? "#F7A8D3" : "#FF6FB5"; x.fillRect(196, yy - 30, 7, 40);
+        x.fillStyle = "#fff"; x.font = "800 28px Montserrat"; x.fillText(span(cc[0], cc[1], d), 222, yy); x.font = "700 30px Montserrat"; x.fillText(cc[2], 470, yy);
+        x.fillStyle = "#8f8797"; x.font = "700 21px Montserrat"; x.fillText(cc[3] + (tag ? "  ·  " + cc[5] : ""), 470, yy + 30); });
+      y += h + 22; });
+    x.textAlign = "center"; x.fillStyle = "#FF6FB5"; x.font = "800 24px Montserrat"; x.fillText("EOD ALLSTARS  ·  #THEPINKLIFE", W / 2, H - 50);
+    return c.toDataURL("image/png");
+  }
+  async function save(url, name) {
+    try { const b = await (await fetch(url)).blob(), f = new File([b], name, { type:"image/png" }); if (navigator.canShare && navigator.canShare({ files:[f] })) { await navigator.share({ files:[f] }); return; } } catch (e) { if (e.name === "AbortError") return; }
+    sheet(`<h2>Save to Photos</h2><img src="${url}" alt=""><p class="fine">Press and hold the picture, then tap Save to Photos</p><button class="gb" data-close>Done</button>`);
+  }
+  $("#ttSave").onclick = async () => { await document.fonts.ready; save(draw("2027 TRAINING SCHEDULE", `${cur.first} ${cur.last}`, cur.teams.join("  ·  "), cur.days), `EOD-2027-${cur.first}.png`); };
+  $("#famSave").onclick = async () => { await document.fonts.ready; save(draw("2027 FAMILY WEEK", `${fam.last} family`, fam.athletes.map(a => a.first).join("  ·  "), famDays(), true), `EOD-2027-${fam.last}-family.png`); };
+  $("#fSave").onclick = () => toast("Saves a fees picture, like the family hub test");
+  $("#ttPdf").onclick = () => toast("Downloads the printable PDF on the real portal");
+})();
+</script>
+</body>
+</html>
