@@ -172,6 +172,13 @@ select option { color:#000; }
 .cd.camp b::after{color:#2BC46E}.cd.opcamp b::after{color:#4D8BFF}.cd.event b::after{color:#FF4FA8}.cd.ball b::after{color:#9B72F0}
 .cd.today b { box-shadow:0 0 0 2px #000, 0 0 0 4px #fff; }
 .cd i.pd { width:5px; height:5px; border-radius:50%; background:#c9c4ce; margin-top:3px; }
+#calBody { touch-action:none; overflow:hidden; }
+.cmonth.in-up { animation:cup .28s ease; } .cmonth.in-down { animation:cdown .28s ease; }
+@keyframes cup { from { transform:translateY(60px); opacity:0; } } @keyframes cdown { from { transform:translateY(-60px); opacity:0; } }
+.cd.sel b { box-shadow:0 0 0 2px #000, 0 0 0 4px var(--pink); }
+.chint { text-align:center; font:600 10.5px Montserrat; color:#5e5e5e; margin:4px 0 0; }
+.clh { display:flex; justify-content:space-between; align-items:baseline; margin:12px 16px 6px; font:800 11px Montserrat; letter-spacing:.14em; color:var(--pink); text-transform:uppercase; }
+.clh button { font:700 12px Montserrat; letter-spacing:0; text-transform:none; color:var(--soft); text-decoration:underline; }
 .clist { margin:4px 16px 8px; background:#121014; border-radius:14px; padding:2px 12px; }
 .cli { display:flex; align-items:center; gap:10px; width:100%; padding:10px 0; border-top:0.5px solid #262229; font:700 13.5px Montserrat; text-align:left; }
 .cli:first-child { border-top:0; } .cli .kd { width:12px; height:12px; }
@@ -269,6 +276,7 @@ select option { color:#000; }
     <div class="cdow"><span>M</span><span>Tu</span><span>W</span><span>Th</span><span>F</span><span class="we">Sa</span><span class="we">Su</span></div></div>
   <div class="cleg"><span><i class="kd k-comp"></i>Comp</span><span><i class="kd k-blackout"></i>Blackout</span><span><i class="kd k-choreo"></i>Cheer choreo</span><span><i class="kd k-jazz"></i>Jazz choreo</span><span><i class="kd k-easter"></i>Easter</span><span><i class="kd k-camp"></i>Level 3–5 Camp</span><span><i class="kd k-opcamp"></i>Open Premier Camp</span><span><i class="kd k-event"></i>EOD event</span><span><i class="kd k-ball"></i>Season Ball</span><span><i class="kd"></i>Payment</span><span style="color:#5e5e5e">12 <span style="color:#bbb">&nbsp;Holidays</span></span></div>
   <div id="calBody"></div>
+  <div id="calList"></div>
 </section>
 
 <!-- ================= COMING UP ================= -->
@@ -543,41 +551,52 @@ select option { color:#000; }
     const aths = calWho === "all" ? fam.athletes : [fam.athletes[calWho]];
     return EV.map(e => ({ e, names: aths.filter(a => forAth(e, a)).map(a => a.first) })).filter(x => x.names.length);
   }
-  function renderCal(scroll) {
+  let calM = 0, calSel = null, calByDay = {}, calEvs = [];
+  function renderCal(first) {
     $("#calWho").innerHTML = [["all", "All"], ...fam.athletes.map((a, i) => [String(i), a.first])].map(([k, l]) => `<button data-w="${k}" class="${calWho === k ? "on" : ""}">${l}</button>`).join("");
     $$("#calWho button").forEach(b => b.onclick = () => { calWho = b.dataset.w; renderCal(false); });
-    const evs = calEvents(), byDay = {};
-    evs.forEach(x => { const a = pd(x.e[0]), b = pd(x.e[1] || x.e[0]); for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) (byDay[iso(d)] = byDay[iso(d)] || []).push(x); });
-    const todayIso = iso(new Date()); let html = "";
-    for (let m = 0; m < 12; m++) {
-      const first = (new Date(2027, m, 1).getDay() + 6) % 7, n = new Date(2027, m + 1, 0).getDate();
-      const tms = TERMS.filter(t => pd(t[0]).getMonth() <= m && pd(t[1]).getMonth() >= m).map(t => t[2]);
-      html += `<div class="cmonth" id="cm-${m}"><h3>${MONF[m]}<small>${tms.length ? "TERM " + tms.join(" / ") : "HOLIDAYS"}</small></h3><div class="cg">` + "<div class='cd x'></div>".repeat(first);
-      for (let d = 1; d <= n; d++) {
-        const k = `2027-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`, l = byDay[k] || [], ks = new Set(l.map(x => x.e[2]));
-        let c = "cd"; const f = ks.has("comp") ? "comp" : FILLK.find(z => ks.has(z)); if (f) c += " " + f;
-        if (ks.has("easter")) c += " easter"; const st = STARK.find(z => ks.has(z)); if (st) c += " star " + st;
-        const inTerm = TERMS.some(t => k >= t[0] && k <= t[1]); if (!f && !inTerm) c += " hol"; if (k === todayIso) c += " today";
-        html += `<button class="${c}" data-day="${k}" aria-label="${d} ${MONF[m]}"><b>${d}</b>${ks.has("pay") ? `<i class="pd"></i>` : ""}</button>`;
-      }
-      html += `</div>`;
-      const ms = new Date(2027, m, 1), me = new Date(2027, m + 1, 0), nA = fam.athletes.length;
-      const ml = evs.filter(x => pd(x.e[0]) <= me && pd(x.e[1] || x.e[0]) >= ms && x.e[2] !== "term").sort((p, q) => (p.e[0] < iso(ms) ? iso(ms) : p.e[0]).localeCompare(q.e[0] < iso(ms) ? iso(ms) : q.e[0]));
-      html += `<div class="clist">` + (ml.length ? ml.map(({ e, names }) => { const a = pd(e[0]), b = e[1] ? pd(e[1]) : null;
-        const dt = b ? (a.getMonth() === b.getMonth() ? `${a.getDate()}–${b.getDate()} ${MON[a.getMonth()]}` : `${a.getDate()} ${MON[a.getMonth()]} – ${b.getDate()} ${MON[b.getMonth()]}`) : `${DOW[a.getDay()]} ${a.getDate()} ${MON[a.getMonth()]}`;
-        return `<button class="cli" data-day="${e[0] < iso(ms) ? iso(ms) : e[0]}"><i class="kd k-${e[2]}"></i><span class="ct">${e[3]}<small>${dt}${e[4] ? " · " + e[4] : ""}</small></span>${nA > 1 && calWho === "all" ? `<span class="cw">${names.length === nA ? "All" : names.join(", ")}</span>` : ""}</button>`; }).join("") : `<p class="cnone">Nothing on this month</p>`) + `</div></div>`;
+    calEvs = calEvents(); calByDay = {};
+    calEvs.forEach(x => { const a = pd(x.e[0]), b = pd(x.e[1] || x.e[0]); for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) (calByDay[iso(d)] = calByDay[iso(d)] || []).push(x); });
+    if (first) { const t = new Date(); calM = t.getFullYear() === 2027 ? t.getMonth() : 0; calSel = null; }
+    drawMonth(0);
+  }
+  function drawMonth(dir) {
+    const m = calM, first = (new Date(2027, m, 1).getDay() + 6) % 7, n = new Date(2027, m + 1, 0).getDate(), todayIso = iso(new Date());
+    const tms = TERMS.filter(t => pd(t[0]).getMonth() <= m && pd(t[1]).getMonth() >= m).map(t => t[2]);
+    let g = "<div class='cd x'></div>".repeat(first);
+    for (let d = 1; d <= n; d++) {
+      const k = `2027-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`, l = calByDay[k] || [], ks = new Set(l.map(x => x.e[2]));
+      let c = "cd"; const f = ks.has("comp") ? "comp" : FILLK.find(z => ks.has(z)); if (f) c += " " + f;
+      if (ks.has("easter")) c += " easter"; const st = STARK.find(z => ks.has(z)); if (st) c += " star " + st;
+      if (!f && !TERMS.some(t => k >= t[0] && k <= t[1])) c += " hol"; if (k === todayIso) c += " today"; if (k === calSel) c += " sel";
+      g += `<button class="${c}" data-day="${k}" aria-label="${d} ${MONF[m]}"><b>${d}</b>${ks.has("pay") ? `<i class="pd"></i>` : ""}</button>`;
     }
-    $("#calBody").innerHTML = html; calByDay = byDay;
-    $$("#calBody [data-day]").forEach(b => b.onclick = () => calDay(b.dataset.day));
-    if (scroll) { const t = new Date(), m = t.getFullYear() === 2027 ? t.getMonth() : 0; requestAnimationFrame(() => { const el = $("#cm-" + m); if (el && m > 0) scrollTo(0, el.offsetTop - 120); }); }
+    $("#calBody").innerHTML = `<div class="cmonth ${dir > 0 ? "in-up" : dir < 0 ? "in-down" : ""}"><h3>${MONF[m]}<small>${tms.length ? "TERM " + tms.join(" / ") : "HOLIDAYS"}</small></h3><div class="cg">${g}</div></div>
+      <p class="chint">${m < 11 ? "Swipe up for " + MONF[m + 1] : ""}${m > 0 && m < 11 ? " · " : ""}${m > 0 ? "down for " + MONF[m - 1] : ""}</p>`;
+    $$("#calBody [data-day]").forEach(b => b.onclick = () => { calSel = calSel === b.dataset.day ? null : b.dataset.day; drawMonth(0); });
+    drawList();
   }
-  let calByDay = {};
-  function calDay(k) {
-    const l = (calByDay[k] || []).slice().sort((a, b) => (a.e[2] === "comp" ? -1 : 0) - (b.e[2] === "comp" ? -1 : 0)), d = pd(k);
-    const term = TERMS.find(t => k >= t[0] && k <= t[1]), n = fam.athletes.length;
-    const rows = l.map(({ e, names }) => `<div class="der"><i class="kd k-${e[2]}"></i><span style="flex:1">${e[3]}<small>${[e[4], KLABEL[e[2]]].filter(Boolean).join(" · ")}</small></span>${n > 1 ? `<span class="who" style="font:800 10px Montserrat;padding:3px 8px;border-radius:999px;background:rgba(255,111,181,.16);color:var(--soft)">${names.length === n ? "All" : names.join(", ")}</span>` : ""}</div>`).join("");
-    sheet(`<div class="dsh">${DOW[d.getDay()]} ${d.getDate()} ${MONF[d.getMonth()]}</div>` + (rows || `<div class="der"><i class="kd" style="background:none;border:1.5px solid #555"></i><span>${term ? "Normal training" : "School holidays"}<small>${term ? "Term " + term[2] : "No team training"}</small></span></div>`) + `<button class="gb" data-close style="margin-top:14px">Close</button>`);
+  function drawList() {
+    const m = calM, ms = new Date(2027, m, 1), me = new Date(2027, m + 1, 0), nA = fam.athletes.length;
+    let items, head;
+    if (calSel) { items = calByDay[calSel] || []; const d = pd(calSel); head = `${DOW[d.getDay()]} ${d.getDate()} ${MONF[d.getMonth()]}`; }
+    else { items = calEvs.filter(x => pd(x.e[0]) <= me && pd(x.e[1] || x.e[0]) >= ms); head = MONF[m]; }
+    items = items.filter(x => x.e[2] !== "term").slice().sort((p, q) => (p.e[0] < iso(ms) ? iso(ms) : p.e[0]).localeCompare(q.e[0] < iso(ms) ? iso(ms) : q.e[0]));
+    const term = calSel && TERMS.find(t => calSel >= t[0] && calSel <= t[1]);
+    $("#calList").innerHTML = `<div class="clh"><span>${head}</span>${calSel ? `<button id="calAll">Show all of ${MONF[m]}</button>` : ""}</div><div class="clist">` + (items.length ? items.map(({ e, names }) => { const a = pd(e[0]), b = e[1] ? pd(e[1]) : null;
+      const dt = b ? (a.getMonth() === b.getMonth() ? `${a.getDate()}–${b.getDate()} ${MON[a.getMonth()]}` : `${a.getDate()} ${MON[a.getMonth()]} – ${b.getDate()} ${MON[b.getMonth()]}`) : `${DOW[a.getDay()]} ${a.getDate()} ${MON[a.getMonth()]}`;
+      return `<div class="cli"><i class="kd k-${e[2]}"></i><span class="ct">${e[3]}<small>${dt}${e[4] ? " · " + e[4] : ""}</small></span>${nA > 1 && calWho === "all" ? `<span class="cw">${names.length === nA ? "All" : names.join(", ")}</span>` : ""}</div>`; }).join("")
+      : `<p class="cnone">${calSel ? (term ? "Normal training · Term " + term[2] : "School holidays · no team training") : "No events"}</p>`) + `</div>`;
+    const ab = $("#calAll"); if (ab) ab.onclick = () => { calSel = null; drawMonth(0); };
   }
+  function calGo(dir) { const nm = calM + dir; if (nm < 0 || nm > 11) return; calM = nm; calSel = null; drawMonth(dir); }
+  (() => { const el = () => $("#calBody"); let y0 = null, x0 = null, t0 = 0;
+    document.addEventListener("touchstart", e => { if (!e.target.closest("#calBody")) return; y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; t0 = Date.now(); }, { passive:true });
+    document.addEventListener("touchmove", e => { if (y0 !== null && e.target.closest("#calBody")) e.preventDefault(); }, { passive:false });
+    document.addEventListener("touchend", e => { if (y0 === null) return; const dy = e.changedTouches[0].clientY - y0, dx = e.changedTouches[0].clientX - x0; y0 = null;
+      if (Math.abs(dy) > 40 && Math.abs(dy) > Math.abs(dx)) calGo(dy < 0 ? 1 : -1); else if (Math.abs(dx) > 50) calGo(dx < 0 ? 1 : -1); });
+    let wl = 0; document.addEventListener("wheel", e => { if (!e.target.closest("#calBody")) return; e.preventDefault(); if (Date.now() - wl < 450 || Math.abs(e.deltaY) < 15) return; wl = Date.now(); calGo(e.deltaY > 0 ? 1 : -1); }, { passive:false });
+  })();
   $("#upIcs").onclick = () => {
     const f = d => d.replace(/-/g, ""), nx = d => { const t = pd(d); t.setDate(t.getDate() + 1); return `${t.getFullYear()}${String(t.getMonth() + 1).padStart(2, "0")}${String(t.getDate()).padStart(2, "0")}`; };
     const esc = t => t.replace(/[,;\\]/g, m => "\\" + m);
