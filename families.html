@@ -37,7 +37,7 @@ input { width:100%; padding:15px 16px; border-radius:14px; border:1px solid rgba
 input:focus { border-color:var(--pink); }
 .lbl { font:800 10.5px Montserrat; letter-spacing:.2em; color:#ccc; margin:14px 2px 0; text-transform:uppercase; }
 .link { color:var(--soft); font:700 13px Montserrat; text-decoration:underline; }
-.test { position:fixed; right:10px; top:calc(10px + env(safe-area-inset-top)); z-index:80; font:800 9.5px Montserrat; letter-spacing:.14em; background:var(--pink); color:#000; padding:5px 9px; border-radius:999px; }
+.test { position:fixed; right:10px; bottom:calc(76px + env(safe-area-inset-bottom)); opacity:.85; z-index:80; font:800 9.5px Montserrat; letter-spacing:.14em; background:var(--pink); color:#000; padding:5px 9px; border-radius:999px; }
 
 /* login */
 #login { text-align:center; padding-top:7vh; }
@@ -56,7 +56,7 @@ input:focus { border-color:var(--pink); }
 .top .who b { display:block; font:800 19px Montserrat; }
 .top .who small { font:600 12px Montserrat; color:var(--muted); }
 .out { font:700 12px Montserrat; color:var(--soft); }
-.ath { display:flex; align-items:center; gap:13px; width:100%; margin-bottom:10px; padding:14px; border-radius:20px; border:1px solid rgba(255,111,181,.35);
+.ath-old { display:flex; align-items:center; gap:13px; width:100%; margin-bottom:10px; padding:14px; border-radius:20px; border:1px solid rgba(255,111,181,.35);
   background:linear-gradient(135deg, rgba(255,111,181,.22), rgba(255,111,181,.04)); }
 .ath .av { width:50px; height:50px; flex:none; border-radius:50%; display:grid; place-items:center; font:400 22px Anton, Impact; background:linear-gradient(180deg,#FF8CC3,#C2287A); }
 .ath .t { flex:1; min-width:0; } .ath b { display:block; font:400 24px/1 Anton, Impact; letter-spacing:.04em; text-transform:uppercase; }
@@ -131,6 +131,50 @@ select option { color:#000; }
 .t-event .when { border:1.5px solid #FF6FB5; background:transparent; }
 .t-pay .when small { color:#c9c4ce; }
 .ev .ty { font:800 9.5px Montserrat; letter-spacing:.12em; text-transform:uppercase; color:var(--soft); }
+.bubs { display:flex; gap:18px; flex-wrap:wrap; margin-bottom:4px; }
+.ath { display:flex; flex-direction:column; align-items:center; gap:6px; width:auto; padding:0; border:0; background:none; }
+.ath .av { width:56px; height:56px; border-radius:50%; display:grid; place-items:center; font:400 25px Anton, Impact; background:linear-gradient(180deg,#FF8CC3,#C2287A); border:2px solid rgba(255,255,255,.15); }
+.ath .nm { font:700 12.5px Montserrat; color:#eee; }
+.fam { padding:11px 14px; border-radius:14px; margin:14px 0 20px; font:800 14px Montserrat; gap:10px; }
+.fam svg { width:22px; height:22px; }
+.ur { display:flex; align-items:center; gap:10px; width:100%; padding:10px 0; border-top:1px solid var(--line); font:700 13px Montserrat; }
+.ur:first-child { border-top:0; }
+.ur .dc { width:46px; flex:none; font:800 11px Montserrat; color:var(--soft); }
+.ur .tt { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ur .wh { font:800 10px Montserrat; padding:3px 8px; border-radius:999px; background:rgba(255,111,181,.16); color:var(--soft); white-space:nowrap; }
+.kd { width:9px; height:9px; border-radius:50%; flex:none; background:#c9c4ce; }
+.k-comp{background:#FF4FA8}.k-blackout{background:#2b2b2e;border:1.5px solid #9a9a9a}.k-choreo{background:#D7F04A}.k-jazz{background:#6EC6FF}.k-camp{border:2px solid #2BC46E;background:none}.k-opcamp{border:2px solid #4D8BFF;background:none}.k-event{border:2px solid #FF4FA8;background:none}.k-ball{border:2px solid #9B72F0;background:none}.k-easter{border:1.5px dashed #aaa;background:none}
+/* compact coming up page */
+.ev { padding:9px 0; gap:10px; } .ev .when { width:44px; padding:4px 0; border-radius:10px; } .ev .when b { font-size:18px; }
+.ev .what { font-size:13px; } .ev .tags { margin-top:4px; } .mh { margin:16px 2px 6px; font-size:21px; }
+/* calendar */
+#calendar { margin:0 -18px; }
+.chead { position:sticky; top:0; z-index:5; background:#000; padding:calc(8px + env(safe-area-inset-top)) 16px 8px; border-bottom:0.5px solid #222; }
+.chead .row { display:flex; align-items:center; justify-content:space-between; }
+.chead h2 { font:800 18px Montserrat; letter-spacing:0; text-transform:none; color:var(--pink); }
+.cpill { display:flex; gap:5px; } .cpill button { font:700 12px Montserrat; padding:6px 11px; border-radius:999px; border:0.5px solid #444; color:#ddd; }
+.cpill button.on { background:var(--pink); border-color:var(--pink); color:#2a0718; }
+.cdow { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); margin-top:8px; }
+.cdow span { text-align:center; font:700 11px Montserrat; color:#ccc; } .cdow span.we { color:#777; }
+.cleg { display:flex; flex-wrap:wrap; gap:6px 10px; padding:10px 16px 2px; font:600 10.5px Montserrat; color:#bbb; }
+.cleg span { display:flex; align-items:center; gap:4px; } .cleg .kd { width:11px; height:11px; }
+.cmonth { padding:14px 0 4px; } .cmonth h3 { display:flex; align-items:baseline; justify-content:space-between; margin:0 16px 4px; font:800 26px Montserrat; }
+.cmonth h3 small { font:800 10.5px Montserrat; letter-spacing:.14em; color:var(--pink); }
+.cg { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); }
+.cd { height:58px; border-bottom:0.5px solid #222; display:flex; flex-direction:column; align-items:center; padding-top:6px; }
+.cd.x { border-bottom-color:transparent; }
+.cd b { width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font:700 16px Montserrat; color:#fff; position:relative; box-sizing:border-box; }
+.cd.hol b { color:#5e5e5e; }
+.cd.comp b { background:#FF4FA8; } .cd.blackout b { background:#2b2b2e; border:1.5px solid #9a9a9a; } .cd.choreo b { background:#D7F04A; color:#111; } .cd.jazz b { background:#6EC6FF; color:#111; }
+.cd.easter b { border:1.5px dashed #aaa; }
+.cd.camp b { border:2px solid #2BC46E; } .cd.opcamp b { border:2px solid #4D8BFF; } .cd.event b { border:2px solid #FF4FA8; } .cd.ball b { border:2px solid #9B72F0; }
+.cd.star b::after { content:"★"; position:absolute; top:-5px; right:-6px; font-size:10px; }
+.cd.camp b::after{color:#2BC46E}.cd.opcamp b::after{color:#4D8BFF}.cd.event b::after{color:#FF4FA8}.cd.ball b::after{color:#9B72F0}
+.cd.today b { box-shadow:0 0 0 2px #000, 0 0 0 4px #fff; }
+.cd i.pd { width:5px; height:5px; border-radius:50%; background:#c9c4ce; margin-top:3px; }
+.dsh { font:800 11px Montserrat; letter-spacing:.14em; color:var(--pink); margin:2px 0 6px; text-transform:uppercase; }
+.der { display:flex; gap:12px; align-items:center; padding:11px 0; border-top:0.5px solid #2a2a2a; font:700 14px Montserrat; }
+.der small { display:block; font:600 11.5px Montserrat; color:#8f8797; margin-top:2px; } .der .kd { width:16px; height:16px; }
 /* bottom nav */
 .nav { position:fixed; left:0; right:0; bottom:0; z-index:40; display:none; background:rgba(8,7,10,.94); backdrop-filter:blur(14px); border-top:1px solid var(--line); padding:8px 8px calc(8px + env(safe-area-inset-bottom)); }
 .nav.on { display:block; }
@@ -184,11 +228,11 @@ select option { color:#000; }
 <section class="v" id="home">
   <div class="top"><img src="eod-logo.png" alt=""><div class="who"><b id="hi">Hi Thompson family</b><small id="hiE"></small></div><button class="out" id="logout">Log out</button></div>
   <div class="sec">Your athletes</div>
-  <div id="aths"></div>
-  <button class="fam" id="famBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 14h3M13 14h3M8 17h3"/></svg>
-    <span style="flex:1"><b>Family week</b><small>Everyone's training in one schedule</small></span><span class="ar" style="color:#C2287A">›</span></button>
+  <div class="bubs" id="aths"></div>
+  <button class="fam" id="famBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 14h3M13 14h3M8 17h3"/></svg>
+    <span style="flex:1">Family weekly training schedule</span><span class="ar" style="color:#C2287A">›</span></button>
   <div class="sec" style="display:flex;justify-content:space-between"><span>Coming up</span><button class="link" data-n="upcoming" style="font:700 12px Montserrat;letter-spacing:0;text-transform:none">See all ›</button></div>
-  <div class="card" id="homeUp" style="margin-bottom:22px"></div>
+  <div class="card" id="homeUp" style="margin-bottom:20px;padding:4px 12px"></div>
   <div class="sec">Season info</div>
   <div class="grid" id="tiles"></div>
 </section>
@@ -208,9 +252,17 @@ select option { color:#000; }
 <!-- ================= FAMILY WEEK ================= -->
 <section class="v" id="family">
   <button class="back" data-go="home">‹ Home</button>
-  <h1>Family week</h1><p class="sub">Every class for the <span class="lname"></span> family, by day.</p>
+  <h1 style="font-size:32px">Family weekly training schedule</h1><p class="sub">Every class for the <span class="lname"></span> family, by day.</p>
   <div class="card" id="famCard"></div>
   <div class="row2"><button class="pb" id="famSave">Save to Photos</button></div>
+</section>
+
+<!-- ================= CALENDAR ================= -->
+<section class="v" id="calendar">
+  <div class="chead"><div class="row"><h2>2027</h2><div class="cpill" id="calWho"></div></div>
+    <div class="cdow"><span>M</span><span>Tu</span><span>W</span><span>Th</span><span>F</span><span class="we">Sa</span><span class="we">Su</span></div></div>
+  <div class="cleg"><span><i class="kd k-comp"></i>Comp</span><span><i class="kd k-blackout"></i>Blackout</span><span><i class="kd k-choreo"></i>Cheer choreo</span><span><i class="kd k-jazz"></i>Jazz choreo</span><span><i class="kd k-easter"></i>Easter</span><span><i class="kd k-camp"></i>Level 3–5 Camp</span><span><i class="kd k-opcamp"></i>Open Premier Camp</span><span><i class="kd k-event"></i>EOD event</span><span><i class="kd k-ball"></i>Season Ball</span><span><i class="kd"></i>Payment</span><span style="color:#5e5e5e">12 <span style="color:#bbb">&nbsp;Holidays</span></span></div>
+  <div id="calBody"></div>
 </section>
 
 <!-- ================= COMING UP ================= -->
@@ -234,7 +286,7 @@ select option { color:#000; }
 
 <nav class="nav" id="nav"><div class="in">
   <button class="on" data-n="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</button>
-  <button data-n="family"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>Week</button>
+  <button data-n="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><circle cx="12" cy="14.5" r="1.6" fill="currentColor" stroke="none"/></svg>Calendar</button>
   <button data-n="upcoming"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Coming up</button>
   <button data-n="info:forms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Forms</button>
   <button data-n="info:contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Contact</button>
@@ -301,7 +353,7 @@ select option { color:#000; }
   const navOn = k => $$("#nav button").forEach(b => b.classList.toggle("on", b.dataset.n === k));
   document.addEventListener("click", e => {
     const g = e.target.closest("[data-go]"); if (g) { show(g.dataset.go); navOn(g.dataset.go); return; }
-    const n = e.target.closest("[data-n]"); if (n) { const k = n.dataset.n; navOn(k); if (k.startsWith("info:")) openInfo(k.slice(5)); else { if (k === "family") renderFamily(); if (k === "upcoming") renderUp(); show(k); } return; }
+    const n = e.target.closest("[data-n]"); if (n) { const k = n.dataset.n; navOn(k); if (k.startsWith("info:")) openInfo(k.slice(5)); else { if (k === "family") renderFamily(); if (k === "upcoming") renderUp(); if (k === "calendar") { renderCal(!calDone); calDone = true; } show(k); } return; }
     const i = e.target.closest("[data-info]"); if (i) { openInfo(i.dataset.info); navOn("info:" + i.dataset.info); return; }
   });
 
@@ -327,7 +379,7 @@ select option { color:#000; }
 
   function enter() {
     fam = FAMILY; $("#hi").textContent = `Hi ${fam.last} family`; $("#hiE").textContent = fam.email; $$(".lname").forEach(x => x.textContent = fam.last);
-    $("#aths").innerHTML = fam.athletes.map((a, i) => `<button class="ath" data-a="${i}"><span class="av">${a.first[0]}</span><span class="t"><b>${a.first} ${a.last}</b><small>${a.teams.join(" · ")}</small></span><span class="ar">›</span></button>`).join("");
+    $("#aths").innerHTML = fam.athletes.map((a, i) => `<button class="ath" data-a="${i}"><span class="av">${a.first[0]}</span><span class="nm">${a.first}</span></button>`).join("");
     $$(".ath").forEach(b => b.onclick = () => openAthlete(+b.dataset.a));
     $("#tiles").innerHTML = Object.entries(INFO).map(([k, v]) => `<button class="tile" data-info="${k}">${svg(ICON[k])}<b>${v.n}</b><small>${v.s}</small></button>`).join("");
     renderHomeUp(); show("home"); navOn("home");
@@ -389,19 +441,19 @@ select option { color:#000; }
   const ALLT = ["c1","c2","c3","c4","d1","d2","d3","d4"];
   const EV = [
     ["2027-01-25",null,"pay","Bill Buddy direct debit set up due","Online DDR Authority, ID 35476253689",["all"]],
-    ["2027-01-27","2027-01-29","event","Level 3–5 Camp","Level 3–5 cheer athletes",["c4"]],
+    ["2027-01-27","2027-01-29","camp","Level 3–5 Camp","Level 3–5 cheer athletes",["c4"]],
     ["2027-01-28",null,"pay","$125 enrolment fee","",["all"]],
     ["2027-02-01",null,"term","Term 1 starts","Official start date",["all"]],
     ["2027-02-05",null,"pay","First weekly tuition deduction","Bill Buddy",["all"]],
-    ["2027-02-14",null,"choreo","Jazz choreography","Mini Premier Jazz & Senior Premier Jazz",["d4"]],
+    ["2027-02-14",null,"jazz","Jazz choreography","Mini Premier Jazz & Senior Premier Jazz",["d4"]],
     ["2027-02-15",null,"pay","AASCF Nationals deposit 1: $150","Per person",["c3","c4","d3","d4"]],
-    ["2027-02-21",null,"choreo","Jazz choreography","Youth Premier Jazz & Open Premier Jazz",["d4"]],
-    ["2027-02-28",null,"choreo","Jazz choreography","Junior Premier Jazz & Youth Intermediate Jazz",["d4","d3"]],
+    ["2027-02-21",null,"jazz","Jazz choreography","Youth Premier Jazz & Open Premier Jazz",["d4"]],
+    ["2027-02-28",null,"jazz","Jazz choreography","Junior Premier Jazz & Youth Intermediate Jazz",["d4","d3"]],
     ["2027-03-06","2027-03-07","choreo","Cheer choreography","Lady Diamonds & Pink Panthers",["Lady Diamonds","Pink Panthers"]],
     ["2027-03-13","2027-03-14","choreo","Cheer choreography","Pink Assassins & Itty Bitty Kittens",["Pink Assassins","Itty Bitty Kittens"]],
     ["2027-03-15",null,"pay","Cheer choreography, team music & winter jacket","Choreo $130 per team or $200 for multiple teams · music $80 per team · jackets: cheer $155, dance $85",["all"]],
     ["2027-03-20","2027-03-21","choreo","Cheer choreography","Lady Lynx, Claw Katz & Boujee Katz",["Lady Lynx","Claw Katz","Boujee Katz"]],
-    ["2027-03-26","2027-03-28","term","Easter break","No training",["all"]],
+    ["2027-03-26","2027-03-28","easter","Easter break","No training",["all"]],
     ["2027-04-03","2027-04-04","choreo","Cheer choreography","Miss Purrrfect, Pink Couture & Cheetahs",["Miss Purrrfect","Pink Couture","Cheetahz"]],
     ["2027-04-15",null,"pay","Competition fee instalment 1","First 3 competitions",["all"]],
     ["2027-04-17",null,"term","Term 1 ends","",["all"]],
@@ -409,36 +461,39 @@ select option { color:#000; }
     ["2027-05-15",null,"pay","Competition uniforms, bows & dance costumes due","Bows are the same as 2026",["all"]],
     ["2027-06-15",null,"pay","Competition fee instalment 2","Next two competitions",["all"]],
     ["2027-07-01",null,"pay","Showcase fee: $25","Per performing athlete",["all"]],
-    ["2027-07-03","2027-07-04","event","Open Premier Dance Camp","",["d4"]],
+    ["2027-07-03","2027-07-04","opcamp","Open Premier Dance Camp","",["d4"]],
     ["2027-07-15",null,"pay","AASCF Nationals deposit 2: $350","Per person",["c3","c4","d3","d4"]],
     ["2027-07-17",null,"event","Pink Debut","Last day of Term 2",["all"]],
-    ["2027-07-19",null,"blackout","Blackout starts","Two weeks before Cheerbrandz State. Every athlete, every session",["all"]],
+    ["2027-07-19","2027-07-31","blackout","Blackout","Two weeks before Cheerbrandz State. Every athlete, every session",["all"]],
+    ["2027-08-02","2027-08-05","blackout","Blackout","Before Battle at the Beaches",["c1","d1","c2","d2","c3","d3"]],
+    ["2027-08-09","2027-08-13","blackout","Blackout","Before AASCF Battle",["c4","d4"]],
     ["2027-07-19",null,"term","Term 3 starts","",["all"]],
     ["2027-08-01",null,"comp","Cheerbrandz State & Aussie Gold","Homebush, Sydney Showgrounds",ALLT],
     ["2027-08-06","2027-08-08","comp","Battle at the Beaches","Newcastle Entertainment Centre",["c1","d1","c2","d2","c3","d3"]],
     ["2027-08-14","2027-08-15","comp","AASCF Battle","Homebush Quay Centre",["c4","d4"]],
     ["2027-08-15",null,"pay","Pink Life Camp: $130","",["all"]],
-    ["2027-08-30",null,"blackout","Blackout starts","Two weeks before AASCF State",["c3","c4","d3","d4"]],
+    ["2027-08-30","2027-09-10","blackout","Blackout","Two weeks before AASCF State",["c3","c4","d3","d4"]],
     ["2027-09-11","2027-09-12","comp","AASCF State Championships","Homebush Quay Centre",["c3","c4","d3","d4"]],
     ["2027-09-15",null,"pay","Competition fee instalment 3","Remaining competitions",["all"]],
     ["2027-09-18","2027-09-19","event","Live to Dance","",["dance"]],
     ["2027-09-25",null,"term","Term 3 ends","",["all"]],
     ["2027-10-09","2027-10-10","event","The Pink Life Camp","",["all"]],
     ["2027-10-11",null,"term","Term 4 starts","",["all"]],
-    ["2027-10-11",null,"blackout","Blackout starts","Two weeks before Aussie Gold Legends League",["d2","d3","d4","c4"]],
+    ["2027-10-11","2027-10-22","blackout","Blackout","Two weeks before Aussie Gold Legends League",["d2","d3","d4","c4"]],
     ["2027-10-15",null,"pay","Final balance of AASCF Nationals due","",["c3","c4","d3","d4"]],
     ["2027-10-23","2027-10-24","comp","Aussie Gold Legends League","Darling Harbour ICC",["d2","d3","d4","c4"]],
-    ["2027-10-25",null,"blackout","Blackout starts","Two weeks before Cheerbrandz Nationals",["c1","d1","c2","d2","c3","c4"]],
+    ["2027-10-25","2027-11-05","blackout","Blackout","Two weeks before Cheerbrandz Nationals",["c1","d1","c2","d2","c3","c4"]],
     ["2027-11-06","2027-11-07","comp","Cheerbrandz Nationals","Homebush, Sydney Showgrounds",["c1","d1","c2","d2","c3","c4"]],
-    ["2027-11-08",null,"blackout","Blackout starts","Two weeks before CheerCon Nationals",["c1","d1","c2","d2","c3"]],
+    ["2027-11-08","2027-11-18","blackout","Blackout","Two weeks before CheerCon Nationals",["c1","d1","c2","d2","c3"]],
     ["2027-11-15",null,"pay","Nationals extra practice fees","",["c3","c4","d3","d4"]],
     ["2027-11-19","2027-11-21","comp","CheerCon Nationals","Newcastle Entertainment Centre",["c1","d1","c2","d2","c3"]],
-    ["2027-11-22",null,"blackout","Blackout starts","Two weeks before AASCF Nationals",["c3","c4","d3","d4"]],
+    ["2027-11-22","2027-12-01","blackout","Blackout","Two weeks before AASCF Nationals",["c3","c4","d3","d4"]],
     ["2027-12-01",null,"pay","End of Season Ball: $95 adults","Children TBA",["all"]],
     ["2027-12-02","2027-12-07","comp","AASCF Nationals","Gold Coast Convention Centre",["c3","c4","d3","d4"]],
     ["2027-12-09",null,"event","Dance Concert","",["dance"]],
-    ["2027-12-18",null,"event","End of Season Ball","Last day of Term 4",["all"]] ];
+    ["2027-12-18",null,"ball","End of Season Ball","Last day of Term 4",["all"]] ];
   const TYPES = { comp:"Comps", choreo:"Choreo", blackout:"Blackout", event:"Events", pay:"Payments", term:"Terms" };
+  const GROUP = { comp:"comp", blackout:"blackout", choreo:"choreo", jazz:"choreo", event:"event", camp:"event", opcamp:"event", ball:"event", pay:"pay", term:"term", easter:"term" };
   const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], MONF = ["January","February","March","April","May","June","July","August","September","October","November","December"], DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
   const pd = x => { const [y, m, d] = x.split("-").map(Number); return new Date(y, m - 1, d); };
   const forAth = (e, a) => e[5].some(w => w === "all" || a.teams.includes(w) || a.teams.some(t => TIER[t] === w) || (w === "dance" && a.teams.some(t => (TIER[t] || "")[0] === "d")) || (w === "cheer" && a.teams.some(t => (TIER[t] || "")[0] === "c")));
@@ -451,22 +506,67 @@ select option { color:#000; }
   function evHtml({ e, names }, showNames) {
     const a = pd(e[0]), b = e[1] ? pd(e[1]) : null;
     const range = b ? (a.getMonth() === b.getMonth() ? `${a.getDate()}–${b.getDate()} ${MON[a.getMonth()]}` : `${a.getDate()} ${MON[a.getMonth()]} – ${b.getDate()} ${MON[b.getMonth()]}`) : `${DOW[a.getDay()]} ${a.getDate()} ${MON[a.getMonth()]}`;
-    return `<div class="ev t-${e[2]}"><div class="when"><b>${a.getDate()}${b && b.getMonth() === a.getMonth() ? "" : ""}</b><small>${b ? "–" + (b.getMonth() === a.getMonth() ? b.getDate() : MON[b.getMonth()].toUpperCase()) : MON[a.getMonth()].toUpperCase()}</small></div>
-      <div class="what"><span class="ty">${TYPES[e[2]].replace(/s$/, "")} · ${range}</span><br>${e[3]}${e[4] ? `<small>${e[4]}</small>` : ""}${showNames ? `<div class="tags">${names.map(n => `<span>${n}</span>`).join("")}</div>` : ""}</div></div>`;
+    return `<div class="ev t-${GROUP[e[2]]}"><div class="when"><b>${a.getDate()}${b && b.getMonth() === a.getMonth() ? "" : ""}</b><small>${b ? "–" + (b.getMonth() === a.getMonth() ? b.getDate() : MON[b.getMonth()].toUpperCase()) : MON[a.getMonth()].toUpperCase()}</small></div>
+      <div class="what"><span class="ty">${TYPES[GROUP[e[2]]].replace(/s$/, "")} · ${range}</span><br>${e[3]}${e[4] ? `<small>${e[4]}</small>` : ""}${showNames ? `<div class="tags">${names.map(n => `<span>${n}</span>`).join("")}</div>` : ""}</div></div>`;
   }
-  function renderHomeUp() { const l = upEvents("all").filter(x => x.e[2] !== "term").slice(0, 3); $("#homeUp").innerHTML = l.map(x => evHtml(x, fam.athletes.length > 1)).join("") || `<p class="sub" style="margin:0">Nothing coming up</p>`; }
+  function renderHomeUp() {
+    const l = upEvents("all").filter(x => GROUP[x.e[2]] !== "term").slice(0, 3), n = fam.athletes.length;
+    $("#homeUp").innerHTML = l.map(({ e, names }) => { const a = pd(e[0]);
+      return `<button class="ur" data-n="upcoming"><span class="dc">${a.getDate()} ${MON[a.getMonth()]}</span><i class="kd k-${e[2]}"></i><span class="tt">${e[3]}</span><span class="wh">${names.length === n && n > 1 ? "All" : names.join(", ")}</span></button>`; }).join("") || `<p class="sub" style="margin:8px 0">Nothing coming up</p>`;
+  }
   function renderUp() {
     $("#upWho").innerHTML = [["all", "Whole family"], ...fam.athletes.map((a, i) => [String(i), a.first])].map(([k, l]) => `<button data-w="${k}" class="${upWho === k ? "on" : ""}">${l}</button>`).join("");
     $("#upType").innerHTML = Object.entries(TYPES).map(([k, l]) => `<button data-t="${k}" class="${upType.has(k) ? "on" : ""}" style="padding:7px 11px;font-size:12px">${l}</button>`).join("");
     $$("#upWho button").forEach(b => b.onclick = () => { upWho = b.dataset.w; renderUp(); });
     $$("#upType button").forEach(b => b.onclick = () => { const t = b.dataset.t; upType.has(t) ? upType.delete(t) : upType.add(t); renderUp(); });
-    const list = upEvents(upWho).filter(x => !upType.size || upType.has(x.e[2])); upList = list;
+    const list = upEvents(upWho).filter(x => !upType.size || upType.has(GROUP[x.e[2]])); upList = list;
     let html = "", m = -1, buf = "";
     list.forEach(x => { const mm = pd(x.e[0]).getMonth(); if (mm !== m) { if (buf) html += `<div class="card">${buf}</div>`; buf = ""; m = mm; html += `<div class="mh">${MONF[mm]}<small>${x.e[0].slice(0, 4)}</small></div>`; } buf += evHtml(x, upWho === "all" && fam.athletes.length > 1); });
     if (buf) html += `<div class="card">${buf}</div>`;
     $("#upList").innerHTML = html || `<p class="sub">Nothing matches.</p>`;
   }
   let upList = [];
+
+  // ---------- calendar (scroll through months like the iPhone calendar) ----------
+  const TERMS = [["2027-02-01","2027-04-17",1],["2027-04-30","2027-07-17",2],["2027-07-19","2027-09-25",3],["2027-10-11","2027-12-18",4]];
+  const FILLK = ["comp","blackout","choreo","jazz"], STARK = ["camp","opcamp","event","ball"];
+  const KLABEL = { comp:"Competition", blackout:"Blackout", choreo:"Cheer choreography", jazz:"Jazz choreography", easter:"Easter break", camp:"Level 3–5 Camp", opcamp:"Open Premier Dance Camp", event:"EOD event", ball:"Season Ball", pay:"Payment", term:"Term" };
+  let calWho = "all", calDone = false;
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  function calEvents() {
+    const aths = calWho === "all" ? fam.athletes : [fam.athletes[calWho]];
+    return EV.map(e => ({ e, names: aths.filter(a => forAth(e, a)).map(a => a.first) })).filter(x => x.names.length);
+  }
+  function renderCal(scroll) {
+    $("#calWho").innerHTML = [["all", "All"], ...fam.athletes.map((a, i) => [String(i), a.first])].map(([k, l]) => `<button data-w="${k}" class="${calWho === k ? "on" : ""}">${l}</button>`).join("");
+    $$("#calWho button").forEach(b => b.onclick = () => { calWho = b.dataset.w; renderCal(false); });
+    const evs = calEvents(), byDay = {};
+    evs.forEach(x => { const a = pd(x.e[0]), b = pd(x.e[1] || x.e[0]); for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) (byDay[iso(d)] = byDay[iso(d)] || []).push(x); });
+    const todayIso = iso(new Date()); let html = "";
+    for (let m = 0; m < 12; m++) {
+      const first = (new Date(2027, m, 1).getDay() + 6) % 7, n = new Date(2027, m + 1, 0).getDate();
+      const tms = TERMS.filter(t => pd(t[0]).getMonth() <= m && pd(t[1]).getMonth() >= m).map(t => t[2]);
+      html += `<div class="cmonth" id="cm-${m}"><h3>${MONF[m]}<small>${tms.length ? "TERM " + tms.join(" / ") : "HOLIDAYS"}</small></h3><div class="cg">` + "<div class='cd x'></div>".repeat(first);
+      for (let d = 1; d <= n; d++) {
+        const k = `2027-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`, l = byDay[k] || [], ks = new Set(l.map(x => x.e[2]));
+        let c = "cd"; const f = ks.has("comp") ? "comp" : FILLK.find(z => ks.has(z)); if (f) c += " " + f;
+        if (ks.has("easter")) c += " easter"; const st = STARK.find(z => ks.has(z)); if (st) c += " star " + st;
+        const inTerm = TERMS.some(t => k >= t[0] && k <= t[1]); if (!f && !inTerm) c += " hol"; if (k === todayIso) c += " today";
+        html += `<button class="${c}" data-day="${k}" aria-label="${d} ${MONF[m]}"><b>${d}</b>${ks.has("pay") ? `<i class="pd"></i>` : ""}</button>`;
+      }
+      html += `</div></div>`;
+    }
+    $("#calBody").innerHTML = html; calByDay = byDay;
+    $$("#calBody [data-day]").forEach(b => b.onclick = () => calDay(b.dataset.day));
+    if (scroll) { const t = new Date(), m = t.getFullYear() === 2027 ? t.getMonth() : 0; requestAnimationFrame(() => { const el = $("#cm-" + m); if (el && m > 0) scrollTo(0, el.offsetTop - 120); }); }
+  }
+  let calByDay = {};
+  function calDay(k) {
+    const l = (calByDay[k] || []).slice().sort((a, b) => (a.e[2] === "comp" ? -1 : 0) - (b.e[2] === "comp" ? -1 : 0)), d = pd(k);
+    const term = TERMS.find(t => k >= t[0] && k <= t[1]), n = fam.athletes.length;
+    const rows = l.map(({ e, names }) => `<div class="der"><i class="kd k-${e[2]}"></i><span style="flex:1">${e[3]}<small>${[e[4], KLABEL[e[2]]].filter(Boolean).join(" · ")}</small></span>${n > 1 ? `<span class="who" style="font:800 10px Montserrat;padding:3px 8px;border-radius:999px;background:rgba(255,111,181,.16);color:var(--soft)">${names.length === n ? "All" : names.join(", ")}</span>` : ""}</div>`).join("");
+    sheet(`<div class="dsh">${DOW[d.getDay()]} ${d.getDate()} ${MONF[d.getMonth()]}</div>` + (rows || `<div class="der"><i class="kd" style="background:none;border:1.5px solid #555"></i><span>${term ? "Normal training" : "School holidays"}<small>${term ? "Term " + term[2] : "No team training"}</small></span></div>`) + `<button class="gb" data-close style="margin-top:14px">Close</button>`);
+  }
   $("#upIcs").onclick = () => {
     const f = d => d.replace(/-/g, ""), nx = d => { const t = pd(d); t.setDate(t.getDate() + 1); return `${t.getFullYear()}${String(t.getMonth() + 1).padStart(2, "0")}${String(t.getDate()).padStart(2, "0")}`; };
     const esc = t => t.replace(/[,;\\]/g, m => "\\" + m);
