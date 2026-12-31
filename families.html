@@ -154,7 +154,7 @@ select option { color:#000; }
 .chead h2 { font:800 18px Montserrat; letter-spacing:0; text-transform:none; color:var(--pink); }
 .cpill { display:flex; gap:5px; } .cpill button { font:700 12px Montserrat; padding:6px 11px; border-radius:999px; border:0.5px solid #444; color:#ddd; }
 .cpill button.on { background:var(--pink); border-color:var(--pink); color:#2a0718; }
-.cdow { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); margin-top:8px; }
+.cdow { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); padding:4px 0 6px; border-bottom:0.5px solid #2a2a2a; }
 .cdow span { text-align:center; font:700 11px Montserrat; color:#ccc; } .cdow span.we { color:#777; }
 .cleg { display:flex; flex-wrap:wrap; gap:6px 10px; padding:10px 16px 2px; font:600 10.5px Montserrat; color:#bbb; }
 .cleg span { display:flex; align-items:center; gap:4px; } .cleg .kd { width:11px; height:11px; }
@@ -272,8 +272,7 @@ select option { color:#000; }
 
 <!-- ================= CALENDAR ================= -->
 <section class="v" id="calendar">
-  <div class="chead"><div class="row"><h2>2027</h2><div class="cpill" id="calWho"></div></div>
-    <div class="cdow"><span>M</span><span>Tu</span><span>W</span><span>Th</span><span>F</span><span class="we">Sa</span><span class="we">Su</span></div></div>
+  <div class="chead"><div class="row"><h2>2027</h2><div class="cpill" id="calWho"></div></div></div>
   <div class="cleg"><span><i class="kd k-comp"></i>Comp</span><span><i class="kd k-blackout"></i>Blackout</span><span><i class="kd k-choreo"></i>Cheer choreo</span><span><i class="kd k-jazz"></i>Jazz choreo</span><span><i class="kd k-easter"></i>Easter</span><span><i class="kd k-camp"></i>Level 3–5 Camp</span><span><i class="kd k-opcamp"></i>Open Premier Camp</span><span><i class="kd k-event"></i>EOD event</span><span><i class="kd k-ball"></i>Season Ball</span><span><i class="kd"></i>Payment</span><span style="color:#5e5e5e">12 <span style="color:#bbb">&nbsp;Holidays</span></span></div>
   <div id="calBody"></div>
   <div id="calList"></div>
@@ -571,7 +570,7 @@ select option { color:#000; }
       if (!f && !TERMS.some(t => k >= t[0] && k <= t[1])) c += " hol"; if (k === todayIso) c += " today"; if (k === calSel) c += " sel";
       g += `<button class="${c}" data-day="${k}" aria-label="${d} ${MONF[m]}"><b>${d}</b>${ks.has("pay") ? `<i class="pd"></i>` : ""}</button>`;
     }
-    $("#calBody").innerHTML = `<div class="cmonth ${dir > 0 ? "in-up" : dir < 0 ? "in-down" : ""}"><h3>${MONF[m]}<small>${tms.length ? "TERM " + tms.join(" / ") : "HOLIDAYS"}</small></h3><div class="cg">${g}</div></div>
+    $("#calBody").innerHTML = `<div class="cmonth ${dir > 0 ? "in-up" : dir < 0 ? "in-down" : ""}"><h3>${MONF[m]}<small>${tms.length ? "TERM " + tms.join(" / ") : "HOLIDAYS"}</small></h3><div class="cdow"><span>M</span><span>Tu</span><span>W</span><span>Th</span><span>F</span><span class="we">Sa</span><span class="we">Su</span></div><div class="cg">${g}</div></div>
       <p class="chint">${m < 11 ? "Swipe up for " + MONF[m + 1] : ""}${m > 0 && m < 11 ? " · " : ""}${m > 0 ? "down for " + MONF[m - 1] : ""}</p>`;
     $$("#calBody [data-day]").forEach(b => b.onclick = () => { calSel = calSel === b.dataset.day ? null : b.dataset.day; drawMonth(0); });
     drawList();
