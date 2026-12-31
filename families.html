@@ -128,6 +128,13 @@ select option { color:#000; }
 .sheet { width:100%; max-width:480px; max-height:90vh; overflow:auto; background:#17141A; border-radius:24px 24px 0 0; border-top:1px solid rgba(255,255,255,.14); padding:12px 18px calc(22px + env(safe-area-inset-bottom)); }
 .grab { width:42px; height:5px; border-radius:3px; background:rgba(255,255,255,.25); margin:0 auto 12px; }
 .sheet img { width:100%; border-radius:14px; margin:10px 0 4px; }
+.item.soon { opacity:.45; }
+.viewer { position:fixed; inset:0; z-index:85; background:#050406; overflow:auto; display:none; padding:0 0 calc(24px + env(safe-area-inset-bottom)); }
+.viewer.on { display:block; }
+.vbar { position:sticky; top:0; z-index:2; display:flex; align-items:center; gap:10px; padding:calc(12px + env(safe-area-inset-top)) 14px 12px; background:rgba(5,4,6,.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+.vbar b { flex:1; text-align:center; font:800 13px Montserrat; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.vbar button { font:800 14px Montserrat; color:var(--soft); }
+#vBody { max-width:900px; margin:0 auto; } #vBody img { display:block; width:100%; height:auto; margin:0 auto 10px; }
 .toast { position:fixed; left:50%; bottom:calc(92px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:90; background:#fff; color:#2A2730; padding:11px 18px; border-radius:999px; font:800 13px Montserrat; display:none; white-space:nowrap; }
 .toast.on { display:block; animation:fade .2s; }
 </style>
@@ -207,6 +214,7 @@ select option { color:#000; }
 </div></nav>
 
 <div class="dim" id="sheet"><div class="sheet" id="sheetBody"></div></div>
+<div class="viewer" id="viewer"><div class="vbar"><button id="vClose">‹ Back</button><b id="vT"></b><button id="vSave">Save</button></div><div id="vBody"></div><p class="fine">Pinch to zoom</p></div>
 <div class="toast" id="toast"></div>
 <canvas id="cv" hidden></canvas>
 
@@ -237,21 +245,22 @@ select option { color:#000; }
   const span = (a, b, d) => `${a}–${b}${ampm(b, d)}`;
 
   // ---------- SEASON INFO (same sections as the Jotform app; documents are placeholders until we copy them across) ----------
-  const D = (t, s) => ({ t, s, k:"doc" }), L = (t, u, s) => ({ t, u, s, k:"link" }), F = (t, u, s) => ({ t, u, s, k:"form" });
+  // I = image pages, P = PDF, D = not uploaded yet
+  const I = (t, src, s) => ({ t, src:[].concat(src), s, k:"img" }), P = (t, u, s) => ({ t, u, s, k:"pdf" }), D = t => ({ t, k:"soon" }), L = (t, u, s) => ({ t, u, s, k:"link" }), F = (t, u, s) => ({ t, u, s, k:"form" });
   const INFO = {
-    dates:{ n:"Dates", s:"Calendar, terms and comps", items:[["", [D("2027 Calendar"), D("Term dates"), D("Comp dates")]]] },
-    comps:{ n:"Competitions", s:"Dates, tiers and handbook", items:[["", [D("Competition dates"), D("Competition tiers")]], ["Before you go", [D("Competition handbook"), D("Competition make up"), D("Comp day fuelling")]]] },
-    fees:{ n:"Fees & payments", s:"Schedule, guide and policies", items:[["", [D("Payment schedule"), D("Weekly fees guide"), D("Payment & fee instructions & policies")]]], banner:["Your fees", "Your athlete's own weekly fee and total are on their page. Tap their name on Home, then Fees."] },
-    uniforms:{ n:"Uniforms", s:"Cheer and dance uniform policy", items:[["", [D("Cheer uniform policy"), D("Dance uniform policy")]]] },
-    attendance:{ n:"Attendance", s:"The EOD Standards", items:[["", [D("The EOD Standards"), D("Your EOD agreement")]]] },
-    training:{ n:"Training resources", s:"Goals, food and videos", items:[["", [D("Athlete goal setting"), D("What foods should I bring to training"), F("Monthly athlete check in", "https://form.jotform.com/260191766970061")]],
+    dates:{ n:"Dates", s:"Calendar, terms and comps", items:[["", [I("2027 Calendar", "doc-calendar.jpg"), I("Term dates", "doc-term-dates.jpg"), I("Comp dates", "doc-comp-lineup.jpg", "Dates, venues and which tiers attend")]]] },
+    comps:{ n:"Competitions", s:"Line up, tiers and handbook", items:[["", [I("Competition dates", "doc-comp-lineup.jpg", "Competition line up"), I("Competition tiers", "doc-tiers.jpg", "2027 program tiers · dance & cheer pathways")]], ["Before you go", [I("Comp day fuelling", "doc-comp-fuel.jpg", "What to eat, and the must-pack list"), P("Competition handbook", "doc-comp-handbook.pdf", "EOD Premier · standards and expectations"), P("Competition make up", "doc-comp-makeup.pdf", "Cheer makeup guide, step by step")]]] },
+    fees:{ n:"Fees & payments", s:"Bill Buddy, bank details, policies", items:[["", [I("Payment schedule", "doc-payment-schedule.jpg", "Additional payments by month"), I("Weekly fees guide", "doc-fees-guide.jpg", "2027 tuition & payment guide"), I("Payment & account guide", "doc-payment.jpg", "Bill Buddy, bank transfers, withdrawals")]]], banner:["Your fees", "Your athlete's own weekly fee and total are on their page. Tap their name on Home, then Fees."] },
+    uniforms:{ n:"Uniforms", s:"What to wear and where to buy", items:[["", [I("2027 uniforms", "doc-uniforms.jpg", "Items, prices and the Pro Shop"), I("Cheer training look", "doc-cheer-look.jpg", "Uniform, hair, jewellery, nails"), I("Dance training look", "doc-dance-look.jpg", "Uniform, shoes, hair, jewellery, nails")]]] },
+    attendance:{ n:"Attendance", s:"Absences and blackout", items:[["", [F("Absence form", "https://form.jotform.com/263638096206058", "Submit every absence here"), I("Attendance & team commitment", ["doc-attendance-1.jpg", "doc-attendance-2.jpg"], "2 pages · absences, blackout, school")]]] },
+    training:{ n:"Training resources", s:"Goals, food and videos", items:[["", [P("Athlete goal setting", "doc-goal-sheets.pdf", "Make it your year · be the teammate"), I("What foods should I bring to training", "doc-food.jpg", "Fuel for training"), F("Monthly athlete check in", "https://form.jotform.com/260191766970061")]],
       ["Training videos", [L("Stretch & flexibility video 1", "https://www.youtube.com/watch?v=Sx8v40WY64o", "YouTube"), L("Stretch & flexibility video 2", "https://www.youtube.com/watch?v=KjednnUNNjA", "YouTube"), L("Strength video", "https://www.youtube.com/watch?v=x1KGPt-8zY0", "YouTube"), L("Conditioning video", "https://www.youtube.com/watch?v=7hPuuc2Iaw4", "YouTube"), L("Training playlist", "https://www.youtube.com/watch?v=LCT3xeO-BWA&list=PL1r0JSGFhDcBlmKCu_aZ3_TFs0JDZc7dR&index=2", "YouTube")]]] },
-    lounge:{ n:"Parent lounge", s:"Everything a cheer parent needs", items:[["", [D("A season in 5 stages"), D("Cheer & dance dictionary for parents"), D("Cheer scoring: how it works in 2027"), D("Packing food & snacks for practice day")]]] },
-    policies:{ n:"Policies", s:"How we run things", items:[["Our space", [D("Communication policy"), D("Facility & carpark policies")]], ["Money and uniforms", [D("Payment policy"), D("Cheer uniform policy"), D("Dance uniform policy")]], ["Child safety", [D("Child protection & safeguarding policy")]]] },
+    lounge:{ n:"Parent lounge", s:"Everything a cheer parent needs", items:[["", [P("A season in 5 stages", "doc-season-5-stages.pdf", "Booklet · what to expect, and what helps"), P("Cheer & dance dictionary for parents", "doc-cheer-dictionary.pdf", "Cheer, translated"), P("Cheer scoring: how it works in 2027", "doc-cheer-scoring.pdf", "The big picture on scoring and placements"), I("Packing food & snacks for practice day", "doc-food.jpg", "Fuel for training")]]] },
+    policies:{ n:"Policies", s:"How we run things", items:[["", [I("The EOD Standard", "doc-standards.jpg"), I("Your EOD agreement", "doc-agreement.jpg")]], ["Our space", [I("Communication & concerns", "doc-communication.jpg"), I("The EOD environment", "doc-facility.jpg", "Facility & carpark policies")]], ["Money and uniforms", [I("Payment & account guide", "doc-payment.jpg"), I("Cheer uniform policy", "doc-cheer-look.jpg"), I("Dance uniform policy", "doc-dance-look.jpg")]], ["Child safety", [P("Child protection & safeguarding policy", "doc-child-safety.pdf")]]] },
     forms:{ n:"Forms", s:"Absences and injuries", items:[["", [F("Absence form", "https://form.jotform.com/263638096206058", "Let us know if your athlete will miss training"), F("Injury reporting", "https://form.jotform.com/263638051788064", "Report an injury"), F("Monthly athlete check in", "https://form.jotform.com/260191766970061")]]] },
-    contact:{ n:"Contact", s:"Get in touch", banner:["No private messages", "Please use the official channels below so the right person sees your message."],
-      items:[["Who to contact", [D("Who to contact when"), D("How to communicate"), D("What each communication platform is for")]],
-             ["Get in touch", [L("EOD Band", "https://band.us/n/a1a0AbnaL3y8E", "Team updates"), L("@eod_athletesandparents", "https://www.instagram.com/eod_athletesandparents/", "Instagram"), L("@eod_premierteams", "https://www.instagram.com/eod_premierteams/", "Instagram"), L("Fees & payments: Sarah", "mailto:sarah@eodallstars.com", "sarah@eodallstars.com"), L("General enquiries", "mailto:info@evolutionofdance.net", "info@evolutionofdance.net")]]] } };
+    contact:{ n:"Contact", s:"Get in touch", banner:["No private messages", "Do not message coaches on their private Facebook, Instagram or Snapchat. Please use the channels below."],
+      items:[["Who to contact", [I("Who to contact when", "doc-who-to-contact.jpg", "Head coach, then Sarah, then directors"), I("How to communicate", "doc-communication.jpg", "Communication & concerns"), I("What each communication platform is for", "doc-comm-flow.jpg", "Instagram, Band and the EOD app")]],
+             ["Get in touch", [L("EOD Band", "https://band.us/n/a1a0AbnaL3y8E", "Contact coaches · team updates"), L("@eod_athletesandparents", "https://www.instagram.com/eod_athletesandparents/", "Gym community + reminders"), L("@eod_premierteams", "https://www.instagram.com/eod_premierteams/", "Tier 4 cheer & dance teams"), L("Administration (payments)", "mailto:sarah@eodallstars.com", "sarah@eodallstars.com"), L("Program directors", "mailto:info@evolutionofdance.net", "Alissa, Liv & Lydia · info@evolutionofdance.net")]]] } };
   const ICON = {
     dates:'<path d="M3.5 9.5h17M8 3v4M16 3v4"/><rect x="3.5" y="5" width="17" height="15" rx="2.5"/>', comps:'<path d="M8 4h8v4a4 4 0 0 1-8 0zM6 4H4v2a3 3 0 0 0 3 3M18 4h2v2a3 3 0 0 1-3 3M12 12v4M8 20h8M9.5 16h5"/>',
     fees:'<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18M7 14.5h4"/>', uniforms:'<path d="M8 4l4 3 4-3 4 3-2 4h-2v9H8v-9H6L4 7z"/>',
@@ -350,13 +359,25 @@ select option { color:#000; }
     const v = INFO[k]; $("#iTitle").textContent = v.n; $("#iSub").textContent = v.s;
     $("#iBody").innerHTML = (v.banner ? `<div class="banner"><b>${v.banner[0]}</b>${v.banner[1]}</div>` : "") + v.items.map(([h, list]) =>
       (h ? `<div class="ih">${h}</div>` : "") + list.map(it => {
-        const ic = it.k === "doc" ? '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/>' : it.k === "form" ? '<path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/>' : '<path d="M10 14l10-10M14 4h6v6M20 14v6H4V4h6"/>';
-        const inner = `${svg(ic)}<span>${it.t}${it.s ? `<small>${it.s}</small>` : it.k === "doc" ? `<small>PDF</small>` : ""}</span><span class="ar">›</span>`;
-        return it.k === "doc" ? `<button class="item" data-doc="${it.t}">${inner}</button>` : `<a class="item" href="${it.u}" target="_blank" rel="noopener">${inner}</a>`;
+        const ic = it.k === "form" ? '<path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/>' : it.k === "link" ? '<path d="M10 14l10-10M14 4h6v6M20 14v6H4V4h6"/>' : '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/>';
+        const sub = it.s || (it.k === "pdf" ? "PDF" : it.k === "img" ? "Tap to view" : it.k === "soon" ? "Coming soon" : "");
+        const inner = `${svg(ic)}<span>${it.t}${sub ? `<small>${sub}</small>` : ""}</span>${it.k === "soon" ? "" : `<span class="ar">›</span>`}`;
+        if (it.k === "img") return `<button class="item" data-img="${it.src.join("|")}" data-t="${it.t}">${inner}</button>`;
+        if (it.k === "soon") return `<div class="item soon">${inner}</div>`;
+        return `<a class="item" href="${it.u}" target="_blank" rel="noopener">${inner}</a>`;
       }).join("")).join("");
-    $$("#iBody [data-doc]").forEach(b => b.onclick = () => sheet(`<h2>${b.dataset.doc}</h2><p class="sub" style="margin-top:10px">This opens the PDF. For the test it's a placeholder: we'll copy each document across from the Jotform app.</p><button class="gb" data-close>Close</button>`));
+    $$("#iBody [data-img]").forEach(b => b.onclick = () => viewer(b.dataset.t, b.dataset.img.split("|")));
     show("info");
   }
+
+  // ---------- full screen document viewer ----------
+  function viewer(t, srcs) {
+    const v = $("#viewer"); $("#vT").textContent = t;
+    $("#vBody").innerHTML = srcs.map(x => `<img src="${x}" alt="${t}">`).join("");
+    $("#vSave").onclick = () => save(srcs[0], srcs[0]);
+    v.classList.add("on"); v.scrollTop = 0; document.body.style.overflow = "hidden";
+  }
+  $("#vClose").onclick = () => { $("#viewer").classList.remove("on"); document.body.style.overflow = ""; };
 
   // ---------- save schedules as an image ----------
   function draw(title, name, sub, days, tag) {
@@ -376,7 +397,7 @@ select option { color:#000; }
     x.textAlign = "center"; x.fillStyle = "#FF6FB5"; x.font = "800 24px Montserrat"; x.fillText("EOD ALLSTARS  ·  #THEPINKLIFE", W / 2, H - 50);
     return c.toDataURL("image/png");
   }
-  async function save(url, name) {
+  async function save(url, name) { if (!/^data:/.test(url)) url = new URL(url, location.href).href;
     try { const b = await (await fetch(url)).blob(), f = new File([b], name, { type:"image/png" }); if (navigator.canShare && navigator.canShare({ files:[f] })) { await navigator.share({ files:[f] }); return; } } catch (e) { if (e.name === "AbortError") return; }
     sheet(`<h2>Save to Photos</h2><img src="${url}" alt=""><p class="fine">Press and hold the picture, then tap Save to Photos</p><button class="gb" data-close>Done</button>`);
   }
