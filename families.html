@@ -37,7 +37,7 @@ input { width:100%; padding:15px 16px; border-radius:14px; border:1px solid rgba
 input:focus { border-color:var(--pink); }
 .lbl { font:800 10.5px Montserrat; letter-spacing:.2em; color:#ccc; margin:14px 2px 0; text-transform:uppercase; }
 .link { color:var(--soft); font:700 13px Montserrat; text-decoration:underline; }
-.test { position:fixed; right:10px; bottom:calc(76px + env(safe-area-inset-bottom)); opacity:.85; z-index:80; font:800 9.5px Montserrat; letter-spacing:.14em; background:var(--pink); color:#000; padding:5px 9px; border-radius:999px; }
+.test { position:fixed; right:10px; top:calc(10px + env(safe-area-inset-top)); z-index:80; font:800 9.5px Montserrat; letter-spacing:.14em; background:var(--pink); color:#000; padding:5px 9px; border-radius:999px; }
 
 /* login */
 #login { text-align:center; padding-top:7vh; }
@@ -172,6 +172,12 @@ select option { color:#000; }
 .cd.camp b::after{color:#2BC46E}.cd.opcamp b::after{color:#4D8BFF}.cd.event b::after{color:#FF4FA8}.cd.ball b::after{color:#9B72F0}
 .cd.today b { box-shadow:0 0 0 2px #000, 0 0 0 4px #fff; }
 .cd i.pd { width:5px; height:5px; border-radius:50%; background:#c9c4ce; margin-top:3px; }
+.clist { margin:4px 16px 8px; background:#121014; border-radius:14px; padding:2px 12px; }
+.cli { display:flex; align-items:center; gap:10px; width:100%; padding:10px 0; border-top:0.5px solid #262229; font:700 13.5px Montserrat; text-align:left; }
+.cli:first-child { border-top:0; } .cli .kd { width:12px; height:12px; }
+.cli .ct { flex:1; min-width:0; } .cli .ct small { display:block; font:600 11px/1.4 Montserrat; color:#8f8797; margin-top:2px; }
+.cli .cw { font:800 10px Montserrat; padding:3px 8px; border-radius:999px; background:rgba(255,111,181,.16); color:var(--soft); white-space:nowrap; }
+.cnone { font:600 12px Montserrat; color:#6f6875; margin:10px 0; }
 .dsh { font:800 11px Montserrat; letter-spacing:.14em; color:var(--pink); margin:2px 0 6px; text-transform:uppercase; }
 .der { display:flex; gap:12px; align-items:center; padding:11px 0; border-top:0.5px solid #2a2a2a; font:700 14px Montserrat; }
 .der small { display:block; font:600 11.5px Montserrat; color:#8f8797; margin-top:2px; } .der .kd { width:16px; height:16px; }
@@ -349,7 +355,7 @@ select option { color:#000; }
 
   // ---------- views ----------
   let fam = null, cur = null;
-  const show = id => { $$(".v").forEach(v => v.classList.toggle("on", v.id === id)); $("#nav").classList.toggle("on", id !== "login"); scrollTo(0, 0); };
+  const show = id => { $(".test").style.display = id === "login" || id === "home" ? "" : "none"; $$(".v").forEach(v => v.classList.toggle("on", v.id === id)); $("#nav").classList.toggle("on", id !== "login"); scrollTo(0, 0); };
   const navOn = k => $$("#nav button").forEach(b => b.classList.toggle("on", b.dataset.n === k));
   document.addEventListener("click", e => {
     const g = e.target.closest("[data-go]"); if (g) { show(g.dataset.go); navOn(g.dataset.go); return; }
@@ -554,7 +560,12 @@ select option { color:#000; }
         const inTerm = TERMS.some(t => k >= t[0] && k <= t[1]); if (!f && !inTerm) c += " hol"; if (k === todayIso) c += " today";
         html += `<button class="${c}" data-day="${k}" aria-label="${d} ${MONF[m]}"><b>${d}</b>${ks.has("pay") ? `<i class="pd"></i>` : ""}</button>`;
       }
-      html += `</div></div>`;
+      html += `</div>`;
+      const ms = new Date(2027, m, 1), me = new Date(2027, m + 1, 0), nA = fam.athletes.length;
+      const ml = evs.filter(x => pd(x.e[0]) <= me && pd(x.e[1] || x.e[0]) >= ms && x.e[2] !== "term").sort((p, q) => (p.e[0] < iso(ms) ? iso(ms) : p.e[0]).localeCompare(q.e[0] < iso(ms) ? iso(ms) : q.e[0]));
+      html += `<div class="clist">` + (ml.length ? ml.map(({ e, names }) => { const a = pd(e[0]), b = e[1] ? pd(e[1]) : null;
+        const dt = b ? (a.getMonth() === b.getMonth() ? `${a.getDate()}–${b.getDate()} ${MON[a.getMonth()]}` : `${a.getDate()} ${MON[a.getMonth()]} – ${b.getDate()} ${MON[b.getMonth()]}`) : `${DOW[a.getDay()]} ${a.getDate()} ${MON[a.getMonth()]}`;
+        return `<button class="cli" data-day="${e[0] < iso(ms) ? iso(ms) : e[0]}"><i class="kd k-${e[2]}"></i><span class="ct">${e[3]}<small>${dt}${e[4] ? " · " + e[4] : ""}</small></span>${nA > 1 && calWho === "all" ? `<span class="cw">${names.length === nA ? "All" : names.join(", ")}</span>` : ""}</button>`; }).join("") : `<p class="cnone">Nothing on this month</p>`) + `</div></div>`;
     }
     $("#calBody").innerHTML = html; calByDay = byDay;
     $$("#calBody [data-day]").forEach(b => b.onclick = () => calDay(b.dataset.day));
